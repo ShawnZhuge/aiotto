@@ -1,11 +1,16 @@
-<h1 align="center">Bring your usual models into Codex.</h1>
+<h1 align="center">Aiotto</h1>
 
 <p align="center">
-  Aiotto connects model services and manages accounts alongside Codex Desktop. Use your existing Coding Plan, Token Plan, or API with adapted tools in the interface you know, and keep account quota, usage, and past sessions in one place.
+  Aiotto is a desktop app that works alongside OpenAI Codex on macOS and Windows.<br />
+  Open it to see how much quota each of your accounts has left. Connect DeepSeek, Zhipu, Kimi and others, and pick their models right inside Codex.
 </p>
 
 <p align="center">
-  <a href="./README.md">简体中文</a> · English
+  <a href="https://github.com/ShawnZhuge/aiotto/releases/latest"><strong>Download the latest release</strong></a>
+  · <a href="#features">Features</a>
+  · <a href="#start">Getting started</a>
+  · <a href="#faq">FAQ</a>
+  · <a href="./README.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -17,213 +22,265 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ShawnZhuge/aiotto/releases/latest"><strong>Download Aiotto</strong></a>
-  ·
-  <a href="#in-action">See it in action</a>
+  <img src="assets/readme-hero-routing.png" alt="Three Codex requests pass through Aiotto to Zhipu GLM, Kimi and DeepSeek, while a desktop widget in the top right shows the remaining quota of four accounts" width="1100" />
 </p>
 
-<p align="center">
-  <img src="assets/readme-hero-routing.png" alt="Aiotto: bring more models into your Codex workflow" width="1100" />
-</p>
-
-<p align="center"><sub>The cover illustrates an earlier interface; see the capability tables below for model support and scope.</sub></p>
-
-> Available for macOS and Windows. This page describes released features; see [release notes](https://github.com/ShawnZhuge/aiotto/releases) for updates. Model capabilities depend on the plan, protocol, and verified model.
-
-[In action](#in-action) · [Features](#features) · [Accounts and testing](#accounts) · [Capabilities](#capabilities) · [Get started](#start)
-
-<a id="in-action"></a>
-
-## Use your model services in Codex
-
-Already have a Coding Plan, Token Plan, or API? Add the matching provider in Aiotto and select its connected models from the Codex model list.
-
-- **Keep official and third-party models together.** Choose a connected model for the task in front of you.
-- **Switch models within the same task.** Continue with the messages and tool results that can be carried across; see the [capability tables](#capabilities) for scope.
-- **Keep using adapted tools.** Read files, run commands, and edit code, with tool results returned to the conversation.
-
-<p align="center">
-  <img src="assets/readme-model-routing.png" alt="Official and third-party models in Codex, with model switching in one conversation" width="1100" />
-</p>
-
-<p align="center"><sub>Real interface example from an earlier version. Available models and menus depend on the account, provider configuration, and installed version.</sub></p>
-
-With a ChatGPT account, use official and provider models together. Without one, use a configured provider in no-account mode. If an explicitly selected provider fails, Aiotto reports the reason without silently switching providers or spending official quota.
+<p align="center"><sub>Screenshots are from v0.30.1; the accounts, balances and usage in them are sample data. Most of the app is currently in Chinese. English covers the navigation, OpenAI Status, Maintenance Tools and parts of Settings.</sub></p>
 
 <a id="features"></a>
 
-## Feature overview
+## Features
 
-If you use Codex every day, Aiotto helps with the work around it: less configuration when changing models, quota visibility before switching accounts, and usage records without digging through logs.
+### Accounts and quota
 
-| Feature | What you can do |
-| --- | --- |
-| Model connections | **Choose official and third-party models together in Codex**; use three protocols, model search and filtering, bulk selection, and provider import/export |
-| Tools and continuity | Read files, run commands, and edit code with adapted models; keep portable history and tool results when **changing models within a task** |
-| No-account mode | Without a ChatGPT account, start tasks through configured provider models in no-account mode |
-| Remote use from a phone | Configure providers on the computer, then use the same ChatGPT account on your phone to remotely operate that computer's Codex session and select its connected models |
-| Account management | Save account snapshots and view plans, login status, and available five-hour, weekly, or monthly windows; see **remaining quota and reset countdowns** together, sort accounts, and switch with a click |
-| Groups and migration | Group, filter, and organize accounts in bulk; preview and select JSON imports, skip duplicates by default, and keep the current account unchanged |
-| macOS menu bar | Check account quota, reset countdowns, recent sessions, and provider status, protocols, network modes, and latency without opening the main window |
-| Connection tests | Run real streaming requests to check connectivity and latency; test providers with configured models in sequence and compare that run's results |
-| Pelican testing | Choose accounts, models, reasoning levels, and concurrency; watch generation, review history, cancel, retry failures, and export results |
-| Usage statistics | Filter official and provider traffic by model and date; inspect tokens, cache, latency, status, and estimated cost per request. macOS also offers in-conversation token and context statistics |
-| Session management | Search by content, directory, or ID; navigate long conversations with an outline, pin, continue, bulk-archive, restore, and export |
-| Alerts and warm-ups | Set remaining-quota percentage thresholds for switch reminders; bind warm-up plans to accounts and models, test plans, check conflicts, and view the next run and recent results |
-| Backup and cleanup | Inspect storage treemaps and large-file rankings; create and restore snapshots, with safety backups before permanent cleanup and protection for active and recent sessions |
-| Status and maintenance | View OpenAI service status, check Aiotto updates and account/provider/runtime health, inspect local Skills / MCP inventories, and export or send sanitized diagnostics |
-
-<a id="accounts"></a>
-
-## Keep accounts easy to find and compare
-
-See which account has quota left, when it resets, and which one to use next, all in one place.
-
-| Your question | How Aiotto helps |
-| --- | --- |
-| How much quota is left? | View the account's available five-hour, weekly, or monthly quota windows with precise reset times and countdowns; set percentage thresholds for switch reminders |
-| Need another account? | Save snapshots of authenticated accounts, click a card to switch, or move to the next available account |
-| Too many accounts? | Filter by group and sort by quota, reset time, subscription expiry, or custom order |
-| Need bulk organization? | Manage group membership in bulk; removing an account from a group does not delete it |
-| Moving existing accounts? | Preview and select JSON imports, skip duplicates by default, and keep the current account unchanged |
+Add your Codex accounts, and the 5-hour quota, weekly quota and reset times of each one are listed on a single page. Aiotto looks at how fast you have been using quota lately and estimates whether what is left will last until the reset. If it won't, the card shows roughly when it will run out.
 
 <p align="center">
-  <img src="assets/readme-accounts.png" alt="Aiotto accounts with quota, reset times, and account switching" width="1100" />
+  <img src="assets/readme-accounts-overview.jpg" alt="The Accounts page, showing the 5-hour quota, weekly quota, remaining trend, usage in the current window and reset credits of three Codex accounts" width="1100" />
 </p>
 
-<p align="center"><sub>Earlier interface example with account identifiers masked; newer layouts, including groups, depend on the installed app.</sub></p>
+<p align="center"><sub>The Accounts page. Privacy mode is on in this screenshot, so emails and names are masked.</sub></p>
 
-Preview account JSON before selecting entries to import. Duplicates are skipped by default, and importing does not switch the current account. Supported formats include Aiotto backups and selected Codex / ChatGPT OAuth credentials from Codex, New API, Sub2API, and Cockpit Tools. Actual usability still requires successful authentication.
+To change accounts, click 「切换账号」 (switch account) on a card and confirm. Aiotto swaps the login and reopens Codex. When the current account falls below the level you set, a dialog reminds you and recommends an account with more quota left. Nothing is switched until you confirm.
 
-### 🦩 Pelican: keep the test process and results together
+The cards also show how many reset credits you have and when they expire. Using one restores a quota that has run out. If you turn on automatic use, Aiotto will spend a credit for you when it is about to expire or when the weekly quota is gone.
 
-Choose saved ChatGPT OAuth accounts, a model, reasoning level, and concurrency. Watch generation, inspect result details, and review history. Cancel runs, retry failed items, or export results for later comparison.
+Accounts can be imported from files: Codex's auth.json, Aiotto's own backups, and exports from New API, Sub2API and Cockpit Tools. The accounts in a file are listed first, and you choose which ones to add.
 
-Tests make real requests and consume the corresponding quota. Expired credentials need renewed authorization; results describe the tested task only.
+### Third-party models
 
-### ⏰ Schedule warm-ups per account, then check the outcome
-
-Bind plans to accounts, choose automatic or fixed models, and arrange group schedules. Test plans, check time conflicts, and view the next run and recent results. Execution details show before-and-after quota-window samples, distinguishing confirmed, started, and pending states.
-
-Keep Aiotto running and the computer awake and online. **Warm-ups do not guarantee that quota refreshes, extends, or resets; the service determines window changes.**
-
-<details>
-<summary>📦 Provider management, usage, and everyday maintenance</summary>
-
-### Find models in a large catalog
-
-Search by name or ID, filter by namespace or selected models, and bulk-select the current results. Import and export provider settings; new imported entries stay disabled until reviewed and enabled.
-
-Connection tests make real streaming requests. Test providers with configured models in sequence and see the fastest result in that run. Testing may consume quota. Subscription quota, API balance, and locally estimated costs remain separate.
+Add a provider and turn on smart routing, and third-party models show up next to the official ones in the Codex model list. Requests go to the provider of whichever model you pick, and you don't have to edit any config files yourself. You can also change models partway through a conversation. Compatible messages and tool results are kept; see [Model capabilities](#capabilities) for the details.
 
 <p align="center">
-  <img src="assets/readme-relays.png" alt="Aiotto providers with models, connection status, and latency" width="1100" />
+  <img src="assets/readme-providers-workspace.jpg" alt="The provider page, showing an overview of smart routing and, for each provider, 30 days of requests, the latest speed test, request share, balance and default model" width="1100" />
 </p>
 
-### Review usage and cache records
+<p align="center"><sub>The provider page. Each bar is one day: the taller it is, the more requests there were, and the color is that day's success rate.</sub></p>
 
-Filter official and provider traffic by model and date, then inspect input, output, total tokens, cache, latency, status, and estimated cost for each request. Statistics errors and quota-cache cleanup have status feedback; the provider’s bill remains authoritative.
+Aiotto has presets for more than 30 providers, among them DeepSeek, Zhipu GLM (Z.ai), Kimi, Alibaba Cloud Model Studio (Qwen), MiniMax, Volcengine Ark, Xiaomi MiMo, SiliconFlow, OpenRouter, Anthropic, Gemini, Grok, Groq and Mistral. Enter an API key, pick your models, and you can start. A service without a preset works too, as long as it is compatible with the OpenAI or Claude protocol; just enter its address.
 
-On macOS, optionally show per-turn tokens, cache, and context usage inside Codex. Restart Codex to enable the enhancement, and restart again after disabling it to turn it off completely.
+If you don't have a ChatGPT account, turn on virtual account login (「虚拟账号登录」) to use the models you have connected in Codex. Official models still need an official account.
 
-### Organize sessions and local data
+To get a sense of how reliable a provider is, look at its requests over the last 30 days. Its latest speed test, balance and default model are listed next to them. Once a request is sent, the live view (「实时流向」) shows how far it has got. The request history (「请求历史」) covers the last 24 hours and notes the stage at which a failed request went wrong.
 
-Search by content, directory, or ID and use the conversation outline to navigate. Pin, continue, bulk-archive, restore, or export sessions. If archive or restore reports incomplete directory synchronization, do not repeat the operation.
+In case a provider goes down, you can put 2 to 8 models into a failover group and select the group in Codex like any other model. If the first choice fails before producing any output, and the error allows a retry, Aiotto tries once more with the next model. This currently works for text-only tasks.
 
-Storage treemaps and rankings help locate large files. Permanent cleanup creates a safety backup and protects active, pinned, running, and recent sessions. Inspect snapshots and restore the paths they cover in the backup center.
+### Desktop widget
 
-### Check status and diagnostics
+Turn on the widget under Desktop Display, and you can see how much quota each account has left without going back to the main window. Each ring is one account. Hover over it for the reset time and other details.
 
-Without opening the main window, use the macOS menu bar to check current and other accounts' quota, precise reset times, countdowns, and recent sessions, plus provider status, protocols, network modes, and latency. Privacy mode hides sensitive details while keeping switching available.
+<p align="center">
+  <img src="assets/readme-desktop-quota.png" alt="The desktop widget in light, double-ring and robot styles laid out horizontally, and docked to the right edge of the screen with details open" width="1100" />
+</p>
 
-Maintenance tools inspect accounts, providers, and runtime status, and can export or send sanitized diagnostics with a follow-up ID. Skills / MCP pages show local inventories, sources, configuration, and status.
+<p align="center"><sub>Left: three horizontal styles. Right: against the edge of the screen, with details open.</sub></p>
 
-The OpenAI service status page shows official service degradation, outages, and incident updates. The app update entry checks for new Aiotto releases.
+The middle of a ring can hold a brand icon or a small robot. The robots come in 18 shapes and 8 personalities, and the corners of their mouths turn down when the quota is used up.
 
-</details>
+The widget can sit against the edge of the screen or float on the desktop, laid out horizontally or vertically. At the edge it tucks itself away, and it hides while an app is in full screen. Aiotto can also send a system notification when quota falls below the level you set or comes back after a reset. On macOS, quota can be shown in the menu bar too.
+
+### Usage statistics
+
+The Statistics page records how many tokens you use each day and which models they go to. You can view the figures by date, model or provider, along with request counts, cache hit rate and output speed. Individual requests are listed further down the page.
+
+<p align="center">
+  <img src="assets/readme-usage-report.png" alt="The Statistics page, showing total tokens, requests, an API-equivalent estimate, cache hit rate and output speed, with a monthly report in the lower right" width="1100" />
+</p>
+
+<p align="center"><sub>The Statistics page, with a monthly report in the lower right.</sub></p>
+
+Usage is also converted to US dollars at API prices, and you can change the price of each model. The figure is only a reference, not an actual bill. Monthly and yearly reports can be exported as images, with model and provider names hidden by default.
+
+### Sessions and storage
+
+You can find past sessions by content, folder or session ID, then click 「在终端继续」 (continue in terminal) to pick up where you left off. Sessions you don't need for now can be archived and restored later. Aiotto makes a backup before permanently deleting anything.
+
+The Storage page shows which sessions take up the most space and what can be cleaned up. Active, pinned and running sessions never appear in the cleanup list, and neither do sessions updated in the last 7 days.
+
+### More features
+
+<p align="center">
+  <img src="assets/readme-dashboard.png" alt="The dashboard, showing accounts, providers, sessions and storage at a glance, along with current quota, usage trends, running status, model speed and recent sessions" width="1100" />
+</p>
+
+<p align="center"><sub>The dashboard, the first page you see when you open Aiotto.</sub></p>
+
+| Feature | Description |
+| --- | --- |
+| Dashboard | Quota, usage trends, model speed and recent sessions on one page. The quota display has 6 styles, including battery, water ball and ring. |
+| Pelican test | Have an account draw a pelican riding a bicycle, and judge the model by the result. You can pick several accounts and compare their drawings, or change the model, reasoning effort and prompt. Tests use real quota. |
+| OpenAI Status | Check whether official services are working, how they have done over the past 90 days, and how an incident is progressing. You can be notified when a service has problems or recovers. |
+| Quota warm-up | At a set time, send one very short request from an account you choose, and record the quota window before and after. Aiotto must be running and the computer awake. Warm-up adds no quota, and the window is not guaranteed to change. |
+| Curated enhancements | Show the tokens used and the cache hit rate below each Codex reply. Off by default. |
+| Skills&nbsp;/&nbsp;MCP | List the skills and MCP servers installed on this computer, with their source and status. |
+| Maintenance tools | Diagnose problems, clean up data and export logs. If Codex stops responding, you can restart or force-quit it here. |
+
+### Platform differences
+
+Most features are available on both systems. The differences are listed below.
+
+| Item | macOS | Windows |
+| --- | --- | --- |
+| Menu bar and tray | Quota in the menu bar, with 6 icon styles | Tray icon for opening or quitting the app |
+| Google (Antigravity) accounts | View quota and switch accounts | Not supported |
+| Curated enhancements | Supported | Not supported |
+
+<a id="install"></a>
+
+## Download and install
+
+Aiotto runs on macOS 12 Monterey or later (one installer for both Apple silicon and Intel) and on Windows 10/11 x64.
+
+### macOS
+
+1. On the [latest release page](https://github.com/ShawnZhuge/aiotto/releases/latest), download the file whose name ends in `_universal.dmg`.
+2. Open it and drag Aiotto into the Applications folder.
+
+On macOS, a system security prompt may appear the first time you open Aiotto. Make sure you downloaded the file from this project's GitHub Release, then right-click Aiotto in Finder and choose Open. If it still won't open, run this in Terminal:
+
+```bash
+xattr -cr /Applications/Aiotto.app
+```
+
+### Windows
+
+1. On the [latest release page](https://github.com/ShawnZhuge/aiotto/releases/latest), download the installer whose name ends in `Windows-x64-Setup.exe`.
+2. Run it and follow the instructions.
+
+On Windows, a system security prompt may appear the first time you open Aiotto. If Windows blocks it, click More info, check the app name and where you downloaded it, and continue once you are sure.
+
+<a id="start"></a>
+
+## Getting started
+
+Install Codex Desktop before you begin.
+
+1. In Accounts, click 「添加账号」 (add account) and complete the official ChatGPT login in your browser. Skip this step if you don't have a ChatGPT account.
+2. In Relay, click 「添加连接」 (add connection), choose a preset, enter your API key and select the models you want.
+3. Turn on 「Codex 智能路由」 (smart routing) at the top of the same page. Codex restarts once, and the models you just connected are then in its model list. If you are not logged in to ChatGPT, Aiotto asks you first and enables a temporary virtual account only if you agree.
+
+If you only use official models, the first step is all you need.
+
+> [!TIP]
+> You can't add a provider while smart routing is on. Turn it off, add the provider, then turn it back on.
+
+<a id="faq"></a>
+
+## FAQ
+
+### Will Aiotto switch accounts by itself when quota runs low?
+
+No. It reminds you and recommends an account with more quota left, and it switches only after you confirm.
+
+### Can I still use official models with smart routing on?
+
+Yes. Official models keep using your own account and quota. If a third-party request fails, Aiotto tells you why and does not quietly use your official quota instead.
+
+### Can I use Aiotto without a ChatGPT account?
+
+Yes. Turn on virtual account login to use the models you have connected in Codex. Official models won't be in the list, and official features such as image generation still need an official account.
+
+### Can I use connected models on my phone?
+
+Yes. Pair your phone with the computer by following the official Codex steps, then use the same ChatGPT account on your phone to work with the sessions on the computer. The third-party models you have connected will be in the model list. Keep both the computer and Aiotto running while you do this.
+
+### Why is Aiotto still running after I close the window?
+
+Quota reminders and smart routing work in the background, so closing the window only hides it. To quit completely, choose 「退出」 (quit) from the macOS menu bar or the Windows tray.
+
+<a id="privacy"></a>
+
+### What data does Aiotto upload?
+
+Account logins, API keys and session content stay on your computer and are not uploaded to the project's server. Model requests go directly from your computer to the provider you choose.
+
+Aiotto counts how many devices are in use. To do this, it sends device information to the project's server at launch and about every 5 minutes while it is running: a randomly generated device ID and its secret, the operating system and version, processor architecture, app version and hostname. There is currently no way to turn this off. Diagnostics are uploaded only after you click 「发送诊断」 (send diagnostics), and they are redacted first.
 
 <a id="capabilities"></a>
 
-## Which models connect, and what can they do?
+## Model capabilities
 
-Aiotto supports Responses, Chat Completions, and Anthropic Messages. Choose the matching protocol, then check the model’s tool and multimodal support.
+Models differ in how well they read and write files, apply patches, call MCP tools, understand images and search the web. The tables below give test results for three protocols and each provider, as of September 2026. Providers change their services from time to time, so what you see may differ.
 
-**✅ Native preservation　🔄 Working bridge　⚠️ Limited or not passed　⬜ Not confirmed　🚫 Not provided on this path**
+<details>
+<summary>Show the full tables</summary>
 
-Native connections and bridges can both complete their verified tasks; check the notes for limitations. ⚠️ and ⬜ are not support promises, and ⬜ does not mean unsupported. Choose your provider and plan, then compare its protocol and capabilities.
+✅ Kept as is　🔄 Works after conversion　⚠️ Limited or not passed　⬜ Not confirmed　🚫 Not provided
+
+Both ✅ and 🔄 complete the tasks they were verified with. The difference is whether the request reaches the provider unchanged or is first converted by Aiotto into a format the provider accepts; see the notes for limits. Don’t count on anything marked ⚠️ or ⬜; ⬜ only means it has not been confirmed, not that it is unsupported. Find your provider and plan first, then compare protocols and capabilities.
 
 ### Three-protocol capability overview
 
-Responses has two paths below: the official account path and third-party connections. They use the same protocol but can expose different capabilities.
+Official accounts and third-party providers can both use the Responses protocol, but they do not support the same things, so they have separate columns.
 
 <table>
 <thead>
 <tr><th rowspan="2" scope="col">Capability</th><th colspan="2" scope="colgroup">Responses</th><th rowspan="2" scope="col">Chat Completions</th><th rowspan="2" scope="col">Anthropic Messages</th></tr>
-<tr><th scope="col">Official account · passthrough</th><th scope="col">Third-party connection</th></tr>
+<tr><th scope="col">Official account<br><sub>passthrough</sub></th><th scope="col">Third-party connection</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">Text conversations</th><td>✅</td><td>✅</td><td>🔄</td><td>🔄</td></tr>
 <tr><th scope="row">Streaming and terminal states</th><td>✅</td><td>✅</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Reasoning levels</th><td>✅ Per official model</td><td>✅ / 🔄 Per model</td><td>🔄 Per model</td><td>🔄 Per model</td></tr>
-<tr><th scope="row">Function calls and results</th><td>✅</td><td>✅ / 🔄 Per target</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Parallel tool calls</th><td>✅ Per model</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">Apply Patch</th><td>✅</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">Tool groups (Namespace)</th><td>✅</td><td>✅ / 🔄 Per target</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Dynamic discovery (Tool Search)</th><td>✅ Per entry point</td><td>✅ / 🔄 Selected targets</td><td>⚠️ Tool discovery varies by model</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">JSON answers</th><td>✅ Per model</td><td>✅ Verified targets</td><td>🔄 Per model</td><td>🔄 Per model</td></tr>
-<tr><th scope="row">Strict structured output (JSON Schema)</th><td>✅ Per model</td><td>⚠️ Per target and entry</td><td>⚠️ Some upstreams reject it</td><td>⚠️ Per target and entry</td></tr>
-<tr><th scope="row">Image understanding</th><td>✅ Per model</td><td>✅ Verified targets</td><td>🔄 Verified targets</td><td>🔄 Verified targets</td></tr>
-<tr><th scope="row">Direct PDF input</th><td>✅ Per entry point</td><td>⚠️ Selected API checks</td><td>🚫 Standard direct path</td><td>⚠️ Selected bridged API checks</td></tr>
-<tr><th scope="row">Web search and citations</th><td>✅ Per service</td><td>✅ / 🔄 Per search service</td><td>🔄 Per search service</td><td>🔄 Per search service</td></tr>
+<tr><th scope="row">Reasoning levels</th><td>✅<br><sub>Varies by model</sub></td><td>✅ / 🔄<br><sub>Varies by model</sub></td><td>🔄<br><sub>Varies by model</sub></td><td>🔄<br><sub>Varies by model</sub></td></tr>
+<tr><th scope="row">Function calls and results</th><td>✅</td><td>✅ / 🔄<br><sub>Varies by model</sub></td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="row">Parallel tool calls</th><td>✅<br><sub>Varies by model</sub></td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">Apply Patch</th><td>✅</td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">Tool groups<br><sub>Namespace</sub></th><td>✅</td><td>✅ / 🔄<br><sub>Varies by model</sub></td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="row">Dynamic tool discovery<br><sub>Tool Search</sub></th><td>✅<br><sub>Varies by entry point</sub></td><td>✅ / 🔄<br><sub>Some models</sub></td><td>⚠️<br><sub>Varies by model</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">JSON answers</th><td>✅<br><sub>Varies by model</sub></td><td>✅<br><sub>Verified models only</sub></td><td>🔄<br><sub>Varies by model</sub></td><td>🔄<br><sub>Varies by model</sub></td></tr>
+<tr><th scope="row">Strict structured output<br><sub>JSON Schema</sub></th><td>✅<br><sub>Varies by model</sub></td><td>⚠️<br><sub>Varies by connection</sub></td><td>⚠️<br><sub>Some providers refuse</sub></td><td>⚠️<br><sub>Varies by connection</sub></td></tr>
+<tr><th scope="row">Image understanding</th><td>✅<br><sub>Varies by model</sub></td><td>✅<br><sub>Verified models only</sub></td><td>🔄<br><sub>Verified models only</sub></td><td>🔄<br><sub>Verified models only</sub></td></tr>
+<tr><th scope="row">Direct PDF input</th><td>✅<br><sub>Varies by entry point</sub></td><td>⚠️<br><sub>Some API checks passed</sub></td><td>🚫<br><sub>Not in the standard API</sub></td><td>⚠️<br><sub>Some converted API checks passed</sub></td></tr>
+<tr><th scope="row">Web search and citations</th><td>✅<br><sub>Varies by service</sub></td><td>✅ / 🔄<br><sub>Varies by search service</sub></td><td>🔄<br><sub>Varies by search service</sub></td><td>🔄<br><sub>Varies by search service</sub></td></tr>
 <tr><th scope="row">Multi-turn conversations</th><td>✅</td><td>✅ / 🔄</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Visible history across models</th><td>✅ Between official models</td><td>🔄</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Private reasoning and encrypted state</th><td>✅ Within the same model</td><td>⚠️ Within the tested connection</td><td>🚫 Cross-protocol transfer</td><td>⚠️ Within the tested connection</td></tr>
-<tr><th scope="row">Resume after cancellation; return errors</th><td>✅</td><td>✅ / 🔄 Per target</td><td>🔄 Per target</td><td>🔄 Per target</td></tr>
-<tr><th scope="row">Token / cache usage reporting</th><td>✅ Upstream-provided fields</td><td>✅ / 🔄 Upstream fields</td><td>🔄 Upstream fields</td><td>🔄 Upstream fields</td></tr>
-<tr><th scope="row">Official image generation / editing entry</th><td>✅ Separate service</td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
-<tr><th scope="row">Official realtime voice entry</th><td>⚠️ Passthrough; service limited</td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
+<tr><th scope="row">Visible history after changing models</th><td>✅<br><sub>Between official models</sub></td><td>🔄</td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="row">Private reasoning and encrypted state</th><td>✅<br><sub>Within the same model</sub></td><td>⚠️<br><sub>Tested connections only</sub></td><td>🚫<br><sub>No transfer across protocols</sub></td><td>⚠️<br><sub>Tested connections only</sub></td></tr>
+<tr><th scope="row">Resume after cancellation; return errors</th><td>✅</td><td>✅ / 🔄<br><sub>Varies by model</sub></td><td>🔄<br><sub>Varies by model</sub></td><td>🔄<br><sub>Varies by model</sub></td></tr>
+<tr><th scope="row">Token / cache usage reporting</th><td>✅<br><sub>As returned</sub></td><td>✅ / 🔄<br><sub>As returned</sub></td><td>🔄<br><sub>As returned</sub></td><td>🔄<br><sub>As returned</sub></td></tr>
+<tr><th scope="row">Official image generation / editing entry</th><td>✅<br><sub>Separate service</sub></td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
+<tr><th scope="row">Official realtime voice entry</th><td>⚠️<br><sub>Passthrough; service limited</sub></td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
 </tbody>
 </table>
 
-The official column describes preservation of the account's native path; availability depends on entitlements, Codex entry points, and service status. Third-party columns describe adapted scopes, not every model. A correct JSON answer does not prove strict JSON Schema support, and an image attachment entry does not prove image understanding.
+Requests from official accounts pass through unchanged. What you can actually use also depends on the account’s entitlements, the Codex entry point, and the state of the service at the time. The third-party columns cover only what has been adapted, not every model, and the same model may behave differently through another provider. Returning JSON is not the same as supporting strict JSON Schema, and accepting an image is not the same as understanding it.
 
 <details>
-<summary>🛠️ Desktop tools, collaboration, and extensions</summary>
+<summary>Desktop tools, collaboration, and extensions</summary>
 
-Codex or connected tools execute these capabilities. Aiotto carries calls, results, and task context. They require host entry points, permissions, and services; they are not built-in server tools of the model.
+Codex or a connected tool carries out this work, while Aiotto passes along the calls, results, and task context. It relies on Codex for the entry points, permissions, and services; these are not tools built into the model’s own service.
 
 <table>
 <thead>
 <tr><th rowspan="2" scope="col">Capability</th><th colspan="2" scope="colgroup">Responses</th><th rowspan="2" scope="col">Chat Completions</th><th rowspan="2" scope="col">Anthropic Messages</th></tr>
-<tr><th scope="col">Official account · passthrough</th><th scope="col">Third-party connection</th></tr>
+<tr><th scope="col">Official account<br><sub>passthrough</sub></th><th scope="col">Third-party connection</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">Local files, code search, and Shell</th><td>✅</td><td>✅ / 🔄</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Skills and project rules</th><td>✅</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">MCP / plugin tool calls</th><td>✅ Per connection</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">Browser navigation, reading, and screenshots</th><td>✅ Per entry point</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">Computer use (such as Calculator)</th><td>✅ Per entry point</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>⚠️ Per target</td></tr>
-<tr><th scope="row">Site tools (WebMCP)</th><td>✅ Per entry point</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>⚠️ Per target</td></tr>
-<tr><th scope="row">Subtask creation, waiting, and returned results</th><td>✅</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">PTY interruption and recovery</th><td>✅</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>⚠️ Per target</td></tr>
-<tr><th scope="row">Read-only code review</th><td>✅</td><td>✅ / 🔄 Selected targets</td><td>🔄 Selected targets</td><td>🔄 Selected targets</td></tr>
-<tr><th scope="row">Goal tasks</th><td>✅ Per entry point</td><td>⚠️ Selected lifecycle checks</td><td>⚠️ Selected lifecycle checks</td><td>⚠️ Selected lifecycle checks</td></tr>
-<tr><th scope="row">Automation creation and scheduled execution</th><td>✅ Per entry point</td><td>⬜ Scheduled execution unconfirmed</td><td>⚠️ Creation verified; scheduling unconfirmed</td><td>⚠️ Scheduled execution unconfirmed</td></tr>
-<tr><th scope="row">Approvals, sandboxing, and rejection</th><td>✅ Per host policy</td><td>⚠️ Per tested task</td><td>⚠️ Per tested task</td><td>⚠️ Per tested task</td></tr>
-<tr><th scope="row">Plan / Worktree UI entry points</th><td>✅ Per host version</td><td>⬜ No per-model promise</td><td>⬜ No per-model promise</td><td>⬜ No per-model promise</td></tr>
-<tr><th scope="row">Memory / Hooks</th><td>✅ Per host configuration</td><td>⬜ No per-model promise</td><td>⬜ No per-model promise</td><td>⬜ No per-model promise</td></tr>
-<tr><th scope="row">Generated files and clickable previews</th><td>✅ Per host entry</td><td>⚠️ File creation is not preview proof</td><td>⚠️ File creation is not preview proof</td><td>⚠️ File creation is not preview proof</td></tr>
-<tr><th scope="row">Upstream-hosted File Search / Remote MCP / Code Execution</th><td>✅ Per official entry</td><td>⬜ Verify upstream separately</td><td>🚫 No equivalent mapping</td><td>🚫 No equivalent mapping</td></tr>
+<tr><th scope="row">Skills and project rules</th><td>✅</td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">MCP / plugin tool calls</th><td>✅<br><sub>Varies by connection</sub></td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">Browser navigation, reading, and screenshots</th><td>✅<br><sub>Varies by entry point</sub></td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">Computer use (such as Calculator)</th><td>✅<br><sub>Varies by entry point</sub></td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>⚠️<br><sub>Varies by model</sub></td></tr>
+<tr><th scope="row">Site tools<br><sub>WebMCP</sub></th><td>✅<br><sub>Varies by entry point</sub></td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>⚠️<br><sub>Varies by model</sub></td></tr>
+<tr><th scope="row">Subtask creation, waiting, and returned results</th><td>✅</td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">PTY interruption and recovery</th><td>✅</td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>⚠️<br><sub>Varies by model</sub></td></tr>
+<tr><th scope="row">Read-only code review</th><td>✅</td><td>✅ / 🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td><td>🔄<br><sub>Some models</sub></td></tr>
+<tr><th scope="row">Goal tasks</th><td>✅<br><sub>Varies by entry point</sub></td><td>⚠️<br><sub>Some stages verified</sub></td><td>⚠️<br><sub>Some stages verified</sub></td><td>⚠️<br><sub>Some stages verified</sub></td></tr>
+<tr><th scope="row">Automation creation and scheduled execution</th><td>✅<br><sub>Varies by entry point</sub></td><td>⬜<br><sub>Scheduled execution unconfirmed</sub></td><td>⚠️<br><sub>Creation verified; scheduling unconfirmed</sub></td><td>⚠️<br><sub>Scheduled execution unconfirmed</sub></td></tr>
+<tr><th scope="row">Approvals, sandboxing, and rejection</th><td>✅<br><sub>Depends on Codex policy</sub></td><td>⚠️<br><sub>Varies by task</sub></td><td>⚠️<br><sub>Varies by task</sub></td><td>⚠️<br><sub>Varies by task</sub></td></tr>
+<tr><th scope="row">Plan / Worktree UI entry points</th><td>✅<br><sub>Depends on Codex version</sub></td><td>⬜<br><sub>Not confirmed per model</sub></td><td>⬜<br><sub>Not confirmed per model</sub></td><td>⬜<br><sub>Not confirmed per model</sub></td></tr>
+<tr><th scope="row">Memory / Hooks</th><td>✅<br><sub>Depends on Codex settings</sub></td><td>⬜<br><sub>Not confirmed per model</sub></td><td>⬜<br><sub>Not confirmed per model</sub></td><td>⬜<br><sub>Not confirmed per model</sub></td></tr>
+<tr><th scope="row">Generated files and clickable previews</th><td>✅<br><sub>Depends on Codex entry point</sub></td><td>⚠️<br><sub>Files are created; preview not guaranteed</sub></td><td>⚠️<br><sub>Files are created; preview not guaranteed</sub></td><td>⚠️<br><sub>Files are created; preview not guaranteed</sub></td></tr>
+<tr><th scope="row">Provider-hosted services<br><sub>File Search, Remote MCP, Code Execution</sub></th><td>✅<br><sub>Varies by entry point</sub></td><td>⬜<br><sub>Depends on the provider; unconfirmed</sub></td><td>🚫<br><sub>No equivalent conversion</sub></td><td>🚫<br><sub>No equivalent conversion</sub></td></tr>
 </tbody>
 </table>
 
-Local file search, connected MCP tools, Shell, and upstream-hosted services are separate paths. 🚫 does not exclude independent tools. An automation review card proves neither persistence nor scheduled execution.
+Local file search, connected MCP tools, and Shell are separate from similar services hosted by a provider. Something marked 🚫 may still be possible with an independent tool. A preview card for an automation does not mean the task was created, let alone run on time.
 
 </details>
 
 ### Capabilities by provider
 
-All providers remain visible in the overview, grouped by China-based providers, US-based providers, and connection platforms. Each plan/API keeps its own row. Chat means Chat Completions; Messages means Anthropic Messages. Numbered markers have conditions in the model table below; the order is not a capability ranking.
+Each plan or API from the same provider has its own row. Chat stands for Chat Completions and Messages for Anthropic Messages. Numbered marks come with conditions, listed in the model table below. The order is not a ranking.
 
 <table id="provider-capability-matrix">
 <thead><tr><th>Provider</th><th>Connection</th><th>Files</th><th>Patch</th><th>MCP</th><th>Subtasks</th><th>Images</th><th>History</th></tr></thead>
@@ -275,7 +332,7 @@ All providers remain visible in the overview, grouped by China-based providers, 
 </table>
 
 <details>
-<summary>More capabilities — compare all providers together</summary>
+<summary>More capabilities</summary>
 
 **Tools and desktop use**
 
@@ -307,7 +364,7 @@ All providers remain visible in the overview, grouped by China-based providers, 
 </tbody>
 <tbody><tr><th colspan="6">US-based providers</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>Official account <sup><a href="#provider-scope-10" aria-label="Verified scope 10">10</a></sup><br><sub>Responses</sub></td><td>✅</td><td>✅<br><sub>Per entry</sub></td><td>✅<br><sub>Per entry</sub></td><td>✅</td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>Official account <sup><a href="#provider-scope-10" aria-label="Verified scope 10">10</a></sup><br><sub>Responses</sub></td><td>✅</td><td>✅<br><sub>Varies by entry point</sub></td><td>✅<br><sub>Varies by entry point</sub></td><td>✅</td></tr>
 <tr><td>Third-party API <sup><a href="#provider-scope-11" aria-label="Verified scope 11">11</a></sup><br><sub>Responses</sub></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 </tbody>
 <tbody>
@@ -328,54 +385,54 @@ All providers remain visible in the overview, grouped by China-based providers, 
 </tbody>
 </table>
 
-**Discovery, reasoning, and search**
+**Site tools, reasoning, PDF, and search**
 
 <table id="provider-media-matrix">
 <thead><tr><th>Provider</th><th>Connection</th><th>Site tools</th><th>Reasoning</th><th>PDF</th><th>Search</th></tr></thead>
 <tbody><tr><th colspan="6">China-based providers</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>DeepSeek</strong></th><td>API <sup><a href="#provider-scope-1" aria-label="Verified scope 1">1</a></sup><br><sub>Chat</sub></td><td>🔄</td><td>🔄<br><sub>API</sub></td><td>🚫<br><sub>Standard direct path</sub></td><td>⬜<br><sub>Search use unconfirmed</sub></td></tr>
-<tr><td>API <sup><a href="#provider-scope-2" aria-label="Verified scope 2">2</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜<br><sub>Separate level checks</sub></td><td>⚠️<br><sub>Usability unconfirmed</sub></td><td>⬜<br><sub>Search use unconfirmed</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>DeepSeek</strong></th><td>API <sup><a href="#provider-scope-1" aria-label="Verified scope 1">1</a></sup><br><sub>Chat</sub></td><td>🔄</td><td>🔄<br><sub>API only</sub></td><td>🚫<br><sub>Not in the standard API</sub></td><td>⬜<br><sub>Use unconfirmed</sub></td></tr>
+<tr><td>API <sup><a href="#provider-scope-2" aria-label="Verified scope 2">2</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜<br><sub>Levels not checked separately</sub></td><td>⚠️<br><sub>Usability unconfirmed</sub></td><td>⬜<br><sub>Use unconfirmed</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>Qwen</strong></th><td>Token Plan <sup><a href="#provider-scope-3" aria-label="Verified scope 3">3</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⬜<br><sub>Per-level checks</sub></td><td>⬜</td><td>⬜</td></tr>
-<tr><td>Third-party API <sup><a href="#provider-scope-4" aria-label="Verified scope 4">4</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⚠️<br><sub>Historical API pass; later blocked</sub></td><td>⚠️<br><sub>Not passed</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>Qwen</strong></th><td>Token Plan <sup><a href="#provider-scope-3" aria-label="Verified scope 3">3</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⬜<br><sub>Levels not checked separately</sub></td><td>⬜</td><td>⬜</td></tr>
+<tr><td>Third-party API <sup><a href="#provider-scope-4" aria-label="Verified scope 4">4</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⚠️<br><sub>API passed earlier, later blocked</sub></td><td>⚠️<br><sub>Not passed</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Zhipu</strong></th><td>Coding Plan <sup><a href="#provider-scope-5" aria-label="Verified scope 5">5</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>Not passed</sub></td><td>✅<br><sub>API</sub></td><td>⚠️<br><sub>Content check not passed</sub></td><td>⬜<br><sub>Search use unconfirmed</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Zhipu</strong></th><td>Coding Plan <sup><a href="#provider-scope-5" aria-label="Verified scope 5">5</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>Not passed</sub></td><td>✅<br><sub>API only</sub></td><td>⚠️<br><sub>Content not recognized</sub></td><td>⬜<br><sub>Use unconfirmed</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Moonshot</strong></th><td>API <sup><a href="#provider-scope-6" aria-label="Verified scope 6">6</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>API</sub></td><td>⚠️<br><sub>Upstream rejected</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Moonshot</strong></th><td>API <sup><a href="#provider-scope-6" aria-label="Verified scope 6">6</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>API only</sub></td><td>⚠️<br><sub>Rejected by provider</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Xiaomi</strong></th><td>Token Plan <sup><a href="#provider-scope-7" aria-label="Verified scope 7">7</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>API</sub></td><td>⚠️<br><sub>Upstream rejected</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Xiaomi</strong></th><td>Token Plan <sup><a href="#provider-scope-7" aria-label="Verified scope 7">7</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>API only</sub></td><td>⚠️<br><sub>Rejected by provider</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>MiniMax</strong></th><td>Token Plan <sup><a href="#provider-scope-8" aria-label="Verified scope 8">8</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>Partial</sub></td><td>⚠️<br><sub>high passed; none had deviations</sub></td><td>🔄<br><sub>API</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>MiniMax</strong></th><td>Token Plan <sup><a href="#provider-scope-8" aria-label="Verified scope 8">8</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>Partial</sub></td><td>⚠️<br><sub>high passed; none deviated</sub></td><td>🔄<br><sub>API only</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Volcengine</strong></th><td>Coding Plan <sup><a href="#provider-scope-9" aria-label="Verified scope 9">9</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>API; actual reasoning level unconfirmed</sub></td><td>✅<br><sub>API</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Volcengine</strong></th><td>Coding Plan <sup><a href="#provider-scope-9" aria-label="Verified scope 9">9</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>API only; actual level unconfirmed</sub></td><td>✅<br><sub>API only</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody><tr><th colspan="6">US-based providers</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>Official account <sup><a href="#provider-scope-10" aria-label="Verified scope 10">10</a></sup><br><sub>Responses</sub></td><td>✅<br><sub>Per entry</sub></td><td>✅<br><sub>Per model</sub></td><td>✅<br><sub>Per entry</sub></td><td>✅<br><sub>Per service</sub></td></tr>
-<tr><td>Third-party API <sup><a href="#provider-scope-11" aria-label="Verified scope 11">11</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>Partial</sub></td><td>⚠️<br><sub>Higher-level deviations</sub></td><td>✅<br><sub>API</sub></td><td>⬜<br><sub>Search use unconfirmed</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>Official account <sup><a href="#provider-scope-10" aria-label="Verified scope 10">10</a></sup><br><sub>Responses</sub></td><td>✅<br><sub>Varies by entry point</sub></td><td>✅<br><sub>Varies by model</sub></td><td>✅<br><sub>Varies by entry point</sub></td><td>✅<br><sub>Varies by service</sub></td></tr>
+<tr><td>Third-party API <sup><a href="#provider-scope-11" aria-label="Verified scope 11">11</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>Partial</sub></td><td>⚠️<br><sub>Higher levels deviate</sub></td><td>✅<br><sub>API only</sub></td><td>⬜<br><sub>Use unconfirmed</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Anthropic</strong></th><td>Third-party API <sup><a href="#provider-scope-12" aria-label="Verified scope 12">12</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>Not passed</sub></td><td>🔄<br><sub>API mapping</sub></td><td>🔄<br><sub>API</sub></td><td>🔄<br><sub>Tested search chain; per gateway</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Anthropic</strong></th><td>Third-party API <sup><a href="#provider-scope-12" aria-label="Verified scope 12">12</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>Not passed</sub></td><td>🔄<br><sub>Converted at the API</sub></td><td>🔄<br><sub>API only</sub></td><td>🔄<br><sub>Search flow tested; varies by gateway</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Google</strong></th><td>Third-party API <sup><a href="#provider-scope-13" aria-label="Verified scope 13">13</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>🔄<br><sub>API; gateway limited</sub></td><td>⚠️<br><sub>Content check not passed</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Google</strong></th><td>Third-party API <sup><a href="#provider-scope-13" aria-label="Verified scope 13">13</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>🔄<br><sub>API only; gateway limited</sub></td><td>⚠️<br><sub>Content not recognized</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>xAI</strong></th><td>Third-party API <sup><a href="#provider-scope-14" aria-label="Verified scope 14">14</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>Partial</sub></td><td>✅<br><sub>API</sub></td><td>⚠️<br><sub>Upstream rejected</sub></td><td>⚠️<br><sub>Per gateway and search path</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>xAI</strong></th><td>Third-party API <sup><a href="#provider-scope-14" aria-label="Verified scope 14">14</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>Partial</sub></td><td>✅<br><sub>API only</sub></td><td>⚠️<br><sub>Rejected by provider</sub></td><td>⚠️<br><sub>Varies by gateway and search method</sub></td></tr>
 </tbody>
 <tbody><tr><th colspan="6">Connection platforms</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>CommandCode</strong><br><small>Platform</small></th><td>API <sup><a href="#provider-scope-15" aria-label="Verified scope 15">15</a></sup><br><sub>Chat</sub></td><td>⬜</td><td>⬜<br><sub>Per-level checks</sub></td><td>🚫<br><sub>Standard direct path</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>CommandCode</strong><br><small>Platform</small></th><td>API <sup><a href="#provider-scope-15" aria-label="Verified scope 15">15</a></sup><br><sub>Chat</sub></td><td>⬜</td><td>⬜<br><sub>Levels not checked separately</sub></td><td>🚫<br><sub>Not in the standard API</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>opencode</strong><br><small>Platform</small></th><td>API <sup><a href="#provider-scope-16" aria-label="Verified scope 16">16</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>⬜<br><sub>Per-level checks</sub></td><td>⬜</td><td>🔄<br><sub>Separate search executor</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>opencode</strong><br><small>Platform</small></th><td>API <sup><a href="#provider-scope-16" aria-label="Verified scope 16">16</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>⬜<br><sub>Levels not checked separately</sub></td><td>⬜</td><td>🔄<br><sub>Separate search service</sub></td></tr>
 </tbody>
 </table>
 
@@ -383,113 +440,57 @@ All providers remain visible in the overview, grouped by China-based providers, 
 
 **Verified models and conditions**
 
-The numbered conditions belong to the overview markers. Results apply only to these models and tested platforms, not every model from a vendor. API-level checks do not establish full desktop support; historical results do not guarantee current availability.
+The numbers match the marks in the tables above. Results apply only to the listed model and the platform tested at the time, not to a vendor’s other models. “API only” means the API request was verified without the full desktop flow. “Historical” means it passed in the past and may not work today.
 
 <table id="provider-scope-table">
 <thead><tr><th>No.</th><th>Provider / connection</th><th>Verified model</th><th>Conditions</th></tr></thead>
 <tbody><tr><th colspan="4">China-based providers</th></tr></tbody>
 <tbody>
-<tr id="provider-scope-1"><td>1</td><td><strong>DeepSeek</strong><br>API<br><sub>Chat Completions</sub></td><td><code>deepseek-v4-pro</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Subtasks：Partial; Images：Tested text-only model.</sub></td></tr>
-<tr id="provider-scope-2"><td>2</td><td><strong>DeepSeek</strong><br>API<br><sub>Responses</sub></td><td><code>deepseek-v4-pro</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Files：Tool bridge; MCP：Tool / authentication differences; Subtasks：Partial; Images：Tested text-only model.</sub></td></tr>
-<tr id="provider-scope-3"><td>3</td><td><strong>Qwen</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>qwen3.8-flash</code></td><td>Token Plan and third-party API are separate connections. Request rejection on the third-party gateway is not a result for Token Plan.<br><sub>Overview notes: Files：Tool bridge; Images：Desktop image reading; History：Cross-model chain.</sub></td></tr>
-<tr id="provider-scope-4"><td>4</td><td><strong>Qwen</strong><br>Third-party API<br><sub>Responses</sub></td><td><code>qwen3.7-plus</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Files：Upstream blocked; Patch：Upstream blocked; Images：Historical API pass; later blocked; History：Upstream blocked.</sub></td></tr>
-<tr id="provider-scope-5"><td>5</td><td><strong>Zhipu</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>glm-5.3</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Subtasks：Partial; Images：Content check not passed.</sub></td></tr>
-<tr id="provider-scope-6"><td>6</td><td><strong>Moonshot</strong><br>API<br><sub>Responses</sub></td><td><code>kimi-k2.7-code-highspeed</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Subtasks：Partial; Images：API.</sub></td></tr>
-<tr id="provider-scope-7"><td>7</td><td><strong>Xiaomi</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>mimo-v2.5-pro</code></td><td>Recovery from image history proves conversation continuation, not image understanding.<br><sub>Overview notes: Patch：Desktop use unconfirmed; Subtasks：Partial; Images：Upstream rejected.</sub></td></tr>
-<tr id="provider-scope-8"><td>8</td><td><strong>MiniMax</strong><br>Token Plan<br><sub>Anthropic Messages</sub></td><td><code>MiniMax-M3</code></td><td>Small-image desktop cases passed; larger images have a separate upstream limit.<br><sub>Overview notes: MCP：Tested tools only; Subtasks：Partial; Images：Desktop; large-image limit.</sub></td></tr>
-<tr id="provider-scope-9"><td>9</td><td><strong>Volcengine</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>ark-code-latest</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Patch：Patching passed in some tested tasks; MCP：Tested tools only; Subtasks：Partial; Images：Entry unconfirmed.</sub></td></tr>
+<tr id="provider-scope-1"><td>1</td><td><strong>DeepSeek</strong><br>API<br><sub>Chat Completions</sub></td><td><code>deepseek-v4-pro</code></td><td>Subtasks partly passed. The tested model is text-only and does not support images.</td></tr>
+<tr id="provider-scope-2"><td>2</td><td><strong>DeepSeek</strong><br>API<br><sub>Responses</sub></td><td><code>deepseek-v4-pro</code></td><td>File operations go through tool conversion. MCP tools and authentication vary. Subtasks partly passed. The tested model is text-only and does not support images.</td></tr>
+<tr id="provider-scope-3"><td>3</td><td><strong>Qwen</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>qwen3.8-flash</code></td><td>Judged separately from the third-party API; the requests rejected by that gateway do not apply here. File operations go through tool conversion. Images were read on the desktop. History was tested with a change of model partway through.</td></tr>
+<tr id="provider-scope-4"><td>4</td><td><strong>Qwen</strong><br>Third-party API<br><sub>Responses</sub></td><td><code>qwen3.7-plus</code></td><td>Files, patches, and history were blocked on the provider’s side. The image API check passed earlier and was later blocked too.</td></tr>
+<tr id="provider-scope-5"><td>5</td><td><strong>Zhipu</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>glm-5.3</code></td><td>Subtasks partly passed. Image content was not recognized correctly.</td></tr>
+<tr id="provider-scope-6"><td>6</td><td><strong>Moonshot</strong><br>API<br><sub>Responses</sub></td><td><code>kimi-k2.7-code-highspeed</code></td><td>Subtasks partly passed. Images were verified at the API only.</td></tr>
+<tr id="provider-scope-7"><td>7</td><td><strong>Xiaomi</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>mimo-v2.5-pro</code></td><td>Patching on the desktop is not confirmed. Subtasks partly passed. The provider rejected images. A conversation containing images can continue, but that does not show the model understood them.</td></tr>
+<tr id="provider-scope-8"><td>8</td><td><strong>MiniMax</strong><br>Token Plan<br><sub>Anthropic Messages</sub></td><td><code>MiniMax-M3</code></td><td>MCP covers only the tools tested. Subtasks partly passed. Small images passed on the desktop; large ones hit a provider limit, so the result does not extend to every image.</td></tr>
+<tr id="provider-scope-9"><td>9</td><td><strong>Volcengine</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>ark-code-latest</code></td><td>Some patch tasks passed. MCP covers only the tools tested. Subtasks partly passed. Images are not confirmed for this entry.</td></tr>
 </tbody>
 <tbody><tr><th colspan="4">US-based providers</th></tr></tbody>
 <tbody>
-<tr id="provider-scope-10"><td>10</td><td><strong>OpenAI</strong><br>Official account<br><sub>Responses</sub></td><td>Account-available models</td><td>See the capability limits in the table above.<br><sub>Overview notes: MCP：Per connection; Images：Per model.</sub></td></tr>
-<tr id="provider-scope-11"><td>11</td><td><strong>OpenAI</strong><br>Third-party API<br><sub>Responses</sub></td><td><code>gpt-5.6-sol</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Patch：Desktop use unconfirmed; Subtasks：Partial; Images：API.</sub></td></tr>
-<tr id="provider-scope-12"><td>12</td><td><strong>Anthropic</strong><br>Third-party API<br><sub>Anthropic Messages</sub></td><td><code>claude-sonnet-4-6</code></td><td>These results are from third-party Claude gateways. MCP and search results vary by gateway and do not certify Anthropic's official API.<br><sub>Overview notes: MCP：Varies by gateway; Subtasks：Partial; Images：API.</sub></td></tr>
-<tr id="provider-scope-13"><td>13</td><td><strong>Google</strong><br>Third-party API<br><sub>Anthropic Messages</sub></td><td><code>gemini-3.1-pro</code></td><td>Historical successes are retained for the tested gateway, which also had quota / rate-limit blocks. They do not guarantee current availability.<br><sub>Overview notes: Files：Historical; Patch：Not passed; MCP：Not passed; Subtasks：Not passed; Images：API; gateway limited; History：Historical.</sub></td></tr>
-<tr id="provider-scope-14"><td>14</td><td><strong>xAI</strong><br>Third-party API<br><sub>Responses</sub></td><td><code>grok-4.6</code></td><td>See the capability limits in the table above.<br><sub>Overview notes: Patch：Desktop not passed; MCP：Not passed; Subtasks：Not passed; Images：API.</sub></td></tr>
+<tr id="provider-scope-10"><td>10</td><td><strong>OpenAI</strong><br>Official account<br><sub>Responses</sub></td><td>Account-available models</td><td>MCP varies by connection, and images vary by model.</td></tr>
+<tr id="provider-scope-11"><td>11</td><td><strong>OpenAI</strong><br>Third-party API<br><sub>Responses</sub></td><td><code>gpt-5.6-sol</code></td><td>Patching on the desktop is not confirmed. Subtasks partly passed. Images were verified at the API only.</td></tr>
+<tr id="provider-scope-12"><td>12</td><td><strong>Anthropic</strong><br>Third-party API<br><sub>Anthropic Messages</sub></td><td><code>claude-sonnet-4-6</code></td><td>These results are for Claude through third-party gateways and say nothing about Anthropic’s official API. MCP and search vary by gateway. Subtasks partly passed. Images were verified at the API only.</td></tr>
+<tr id="provider-scope-13"><td>13</td><td><strong>Google</strong><br>Third-party API<br><sub>Anthropic Messages</sub></td><td><code>gemini-3.1-pro</code></td><td>Files and history are historical results. Patches, MCP, and subtasks did not pass. Images were verified at the API only. This gateway also has quota and rate limits, so past results may not hold today.</td></tr>
+<tr id="provider-scope-14"><td>14</td><td><strong>xAI</strong><br>Third-party API<br><sub>Responses</sub></td><td><code>grok-4.6</code></td><td>Patching did not pass on the desktop. MCP and subtasks did not pass. Images were verified at the API only.</td></tr>
 </tbody>
 <tbody><tr><th colspan="4">Connection platforms</th></tr></tbody>
 <tbody>
-<tr id="provider-scope-15"><td>15</td><td><strong>CommandCode</strong><br>API<br><sub>Chat Completions</sub></td><td><code>z-ai/glm-5.3-flash</code></td><td>The image continuation result does not establish subtask support. Computer-use evidence is limited to the tested Calculator task.<br><sub>Overview notes: Images：Desktop image reading; History：Cross-model chain.</sub></td></tr>
-<tr id="provider-scope-16"><td>16</td><td><strong>opencode</strong><br>API<br><sub>Anthropic Messages</sub></td><td><code>qwen3.8-flash</code></td><td>The tested connection completed parent waiting and child-result aggregation, and separately passed stream cancellation and recovery. Search uses a separate executor, not proven native provider search.<br><sub>Overview notes: Images：Independent image reading; History：Cross-model chain.</sub></td></tr>
+<tr id="provider-scope-15"><td>15</td><td><strong>CommandCode</strong><br>API<br><sub>Chat Completions</sub></td><td><code>z-ai/glm-5.3-flash</code></td><td>Images were read on the desktop. History was tested with a change of model partway through. A conversation containing images can continue, but that does not show subtasks work. Computer use was tested only with Calculator.</td></tr>
+<tr id="provider-scope-16"><td>16</td><td><strong>opencode</strong><br>API<br><sub>Anthropic Messages</sub></td><td><code>qwen3.8-flash</code></td><td>A parent task can wait for its subtasks and gather their results, and it recovers after generation is stopped. Search runs through a separate service and does not count as the provider’s own. Images were read by a separate tool. History was tested with a change of model partway through.</td></tr>
 </tbody>
 </table>
 
 <details>
-<summary>How to read the capability results</summary>
+<summary>How to read these results</summary>
 
-- Results apply only to the model, plan, gateway, and tested platform listed for each connection. “Historical” retains the scope of the earlier result; it does not guarantee availability now.
-- “API” means a real upstream request passed, not that the full Codex Desktop flow passed. Image and PDF checks cover tested content only; direct PDF input is distinct from local file tools.
-- Conversation history covers tested lightweight context or cross-model chains, not unlimited context. Computer use refers to tested Calculator cases, not arbitrary desktop applications.
-- Subtasks include creation, execution, returned results, and target inheritance. Partial success stays ⚠️. Separate search services can return sources to the selected model without establishing native provider search.
+- Each result applies only to the listed model, plan, gateway, and test platform.
+- Images and PDFs were tested with a limited set of content. Sending a PDF directly and reading one with a local tool are judged separately.
+- Multi-turn conversations were tested with short contexts or with a change of model partway through, which does not imply unlimited context. Computer use was tested only with Calculator, not with arbitrary desktop software.
+- Subtasks are judged on creation, execution, returned results, and whether they stay on the original model; anything that manages only part of this stays ⚠️. Search done by a separate service does not count as the provider’s own.
 
-PTY interruption and recovery have records for both DeepSeek protocols, GLM, third-party GPT, and Volcengine targets. Stream cancellation is a separate scenario. Unconfirmed scheduled triggers, voice delegation, persistent memory, and complete artifact previews are not per-provider promises.
+Interrupting and resuming a terminal (PTY) was tested with both DeepSeek protocols, GLM, GPT through a third-party gateway, and Volcengine. Stopping a reply while it is being generated is a different case. Scheduled triggers, voice delegation, persistent memory, and full file previews are not confirmed, so they are not listed by provider.
 
-Strict structured output, dynamic discovery, hosted tools, and private state depend on the exact connection; consult the protocol tables. These tables and Pelican results do not rank model intelligence.
+Strict structured output, dynamic tool discovery, hosted tools, and private state depend on the exact connection, so check the protocol tables as well. Neither these tables nor the pelican test is meant to rank models.
 
 </details>
 
-## Frequently asked questions
+</details>
 
-### Can I use Aiotto without a ChatGPT account?
+## Feedback and license
 
-Yes. Add an available relay in Aiotto, complete the connection test, and enable no-account mode.
+If something goes wrong, or there is a feature you would like, open an [issue](https://github.com/ShawnZhuge/aiotto/issues). Check your screenshots and logs first, and remove account credentials, API keys, tokens and personal information. Before using a third-party provider, please also read its pricing, data handling policy and terms of service.
 
-### Can I keep using official models and capabilities when I have an account?
+If you like Aiotto, a Star is welcome.
 
-Yes. When Smart Routing is enabled, official and relay models appear together. Official capabilities remain available according to the current account's entitlement and official service status. If a selected relay is unavailable, Aiotto reports it instead of silently consuming official quota.
-
-### Why can relay models also appear on my phone?
-
-Aiotto manages relays on the computer. When the same ChatGPT account remotely controls that computer's Codex session from a phone, the model list includes the relay models already configured on the computer.
-
-### Does Aiotto ask me to submit my account password?
-
-No. Complete the normal ChatGPT or Codex login flow first, then let Aiotto save the account snapshot. Never send passwords, verification codes, or cookies to a third party.
-
-### Why does Aiotto keep running after I close the window?
-
-Quota alerts and routing need to remain available in the background. Closing the window hides the main interface; use **Quit Aiotto** from the macOS menu bar or Windows system tray to stop the app completely.
-
-<a id="start"></a>
-
-## Start here
-
-1. **Install Aiotto and Codex Desktop.** Choose your system's package from the [latest release](https://github.com/ShawnZhuge/aiotto/releases/latest), then follow the [installation instructions](#install).
-2. **Add an account or provider.** Use an official account or configure a provider endpoint, Key, and model. Preview existing data before importing it.
-3. **Start a task in Codex.** For third-party models, enable Aiotto Smart Router, select a model, and try a familiar small task.
-
-<a id="install"></a>
-
-## Download and install
-
-Aiotto supports macOS 12 Monterey or later and Windows 10/11 x64.
-
-### macOS
-
-1. Open the [latest release](https://github.com/ShawnZhuge/aiotto/releases/latest).
-2. Download the installer whose filename ends in `_universal.dmg`.
-3. Open the DMG and drag Aiotto into Applications.
-
-A system security prompt may appear the first time you open Aiotto. First confirm that the file came from this project's GitHub Release, then right-click Aiotto in Finder and choose **Open**. If macOS still blocks it, run:
-
-```bash
-xattr -cr /Applications/Aiotto.app
-```
-
-### Windows
-
-1. Open the [latest release](https://github.com/ShawnZhuge/aiotto/releases/latest).
-2. Download the installer whose filename ends in `Windows-x64-Setup.exe`.
-3. Follow the installer prompts.
-
-A system security prompt may appear the first time you open Aiotto. If Windows blocks it, open **More info**, confirm the application name and download source, then continue.
-
-## Safety and feedback
-
-- Never post account credentials, API keys, tokens, or personal information in issues, screenshots, or logs.
-- Before using a third-party relay, review its pricing, data-processing policy, and terms.
-- Report problems through [GitHub Issues](https://github.com/ShawnZhuge/aiotto/issues).
-
-The project uses the [Apache License 2.0](LICENSE).
-
-Aiotto is an independent local workflow tool for Codex and is not affiliated with, endorsed by, or sponsored by OpenAI.
+Aiotto is released under the [Apache License 2.0](LICENSE). It is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI.

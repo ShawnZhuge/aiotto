@@ -1,11 +1,16 @@
-<h1 align="center">把你常用的模型，接进 Codex。</h1>
+<h1 align="center">Aiotto</h1>
 
 <p align="center">
-  Aiotto 是配合 Codex 桌面端使用的模型接入与账号管理工具。接入已有的 Coding Plan、Token Plan 或 API，在熟悉的界面里使用已适配的工具继续任务；账号额度、用量和历史会话，也能集中管理。
+  Aiotto 是一个搭配 OpenAI Codex 使用的桌面软件，有 macOS 版和 Windows 版。<br />
+  几个账号各剩多少额度，打开就能看到；DeepSeek、智谱、Kimi 等模型接进来以后，直接在 Codex 里选用。
 </p>
 
 <p align="center">
-  简体中文 · <a href="./README_EN.md">English</a>
+  <a href="https://github.com/ShawnZhuge/aiotto/releases/latest"><strong>下载最新版</strong></a>
+  · <a href="#features">功能介绍</a>
+  · <a href="#start">开始使用</a>
+  · <a href="#faq">常见问题</a>
+  · <a href="./README_EN.md">English</a>
 </p>
 
 <p align="center">
@@ -17,213 +22,265 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ShawnZhuge/aiotto/releases/latest"><strong>下载 Aiotto</strong></a>
-  ·
-  <a href="#in-action">查看使用界面</a>
+  <img src="assets/readme-hero-routing.png" alt="Codex 的三条请求经由 Aiotto 分别发往智谱 GLM、Kimi 和 DeepSeek，右上角的桌面浮窗显示四个账号的剩余额度" width="1100" />
 </p>
 
-<p align="center">
-  <img src="assets/readme-hero-routing.png" alt="Aiotto：让更多模型进入你的 Codex 工作流" width="1100" />
-</p>
-
-<p align="center"><sub>封面使用较早版本的界面示意；具体型号与支持范围见下方能力表。</sub></p>
-
-> 支持 macOS 和 Windows。本页介绍已发布功能；更新内容见 [发布说明](https://github.com/ShawnZhuge/aiotto/releases)。模型能力以对应套餐、协议和已验证型号为准。
-
-[真实界面](#in-action) · [功能一览](#features) · [账号与测智](#accounts) · [能力对照](#capabilities) · [开始使用](#start)
-
-<a id="in-action"></a>
-
-## 已有模型服务，在 Codex 里接着用
-
-已经有 Coding Plan、Token Plan 或 API？在 Aiotto 添加对应供应商，就能在 Codex 模型列表中选择已接入的模型。
-
-- **官方与第三方，同屏选择。** 按当前任务的需要，选用已经接入的模型。
-- **换一个模型，接着处理任务。** 在同一对话中切换，保留能够携带的消息与工具结果，具体范围见[能力对照](#capabilities)。
-- **已适配的工具，继续参与工作。** 读文件、跑命令、改代码，工具执行结果回到当前对话。
-
-<p align="center">
-  <img src="assets/readme-model-routing.png" alt="Codex 中的官方与第三方模型列表，以及同一会话切换模型的示例" width="1100" />
-</p>
-
-<p align="center"><sub>真实界面示例。截图中的型号与菜单来自当时版本，当前可用项以账号、供应商配置和对应版本为准。</sub></p>
-
-有 ChatGPT 账号，可以同时使用官方与第三方模型；没有账号，也可通过已配置供应商使用无账号模式。明确选择某个供应商后，若请求失败，Aiotto 会报告原因，不悄悄换用其他供应商或官方额度。
+<p align="center"><sub>本页截图来自 v0.30.1，其中的账号、余额和用量都是示例数据。</sub></p>
 
 <a id="features"></a>
 
-## 功能一览
+## 功能介绍
 
-如果你每天都用 Codex，Aiotto 可以帮你少做几件琐事：换模型时少改配置，换账号前先看额度，查用量时不必翻日志。
+### 账号与额度
 
-| 功能 | 你能做什么 |
-| --- | --- |
-| 模型接入 | **官方与第三方模型在 Codex 同屏选择**；支持三协议、模型搜索分类、批量选择和供应商配置导入导出 |
-| 工具与续聊 | 用已适配模型读文件、跑命令、改代码；**同一任务换模型**时，保留可携带的对话历史和工具结果 |
-| 无账号使用 | 没有 ChatGPT 账号，也可开启无账号模式，通过已配置的供应商模型开始任务 |
-| 手机远程使用 | 电脑端配置好供应商后，使用同一 ChatGPT 账号在手机上远程操作这台电脑的 Codex 会话，也能选择已接入的模型 |
-| 账号管理 | 保存账号快照，查看套餐、登录状态及账号提供的 5 小时、每周或每月额度；**剩余额度和重置倒计时**同屏展示，支持排序与一键切换 |
-| 分组与迁移 | 给账号分组、筛选和批量整理；导入 JSON 前先预览、再选择，重复账号默认跳过，导入不切换当前账号 |
-| macOS 状态栏 | 不打开主窗口，也能查看账号额度、重置倒计时和最近会话，以及供应商的状态、协议、网络方式与延迟 |
-| 连接测速 | 发起真实流式请求，查看供应商连接状态和延迟；可依次测试已配置模型的供应商，比较本轮结果 |
-| 鹈鹕测智 | 选择账号、模型、思考强度和并行数，查看生成过程与历史结果；支持取消、失败项重试和导出 |
-| 用量统计 | 按官方或供应商、模型和日期筛选，逐请求查看 Token、缓存、延迟、状态与折算费用；macOS 可开启会话内 Token 和上下文占用显示 |
-| 会话整理 | 按内容、目录或 ID 搜索历史，用对话目录定位长对话；支持置顶、继续、批量归档、恢复和导出 |
-| 提醒与预热 | 按剩余额度百分比设置提醒，达到阈值时提示切换；预热计划可绑定账号与模型，支持测试、冲突检查、下次执行和最近结果查看 |
-| 备份与清理 | 查看存储树图和大文件排行，创建备份快照并按范围恢复；永久清理前建立安全备份，保护活跃和近期会话 |
-| 状态与维护 | 查看 OpenAI 服务状态，检查 Aiotto 应用更新及账号、供应商与运行状态；查看本地 Skills / MCP 清单，按需导出或发送脱敏诊断 |
-
-<a id="accounts"></a>
-
-## 账号多了，也能管理得清楚
-
-哪个账号还有额度、什么时候重置、接下来该用哪个，在同一页就能看清。
-
-| 你关心的事 | Aiotto 怎么帮你 |
-| --- | --- |
-| 还有多少额度？ | 查看账号提供的 5 小时、每周或每月额度，以及精确重置时间和倒计时；按剩余额度百分比设置提醒，达到阈值时提示切换 |
-| 想换一个账号？ | 保存已登录账号的快照，点击卡片切换，也可快速切到下一个可用账号 |
-| 账号太多不好找？ | 按组筛选，按额度、重置时间、订阅有效期或自定义顺序排列 |
-| 需要批量整理？ | 批量管理分组；移出分组不会删除账号 |
-| 已有账号想迁入？ | JSON 导入前先预览和选择，重复项默认跳过；导入不会切换当前账号 |
+把 Codex 账号都加进来，每个账号的 5 小时额度、每周额度和重置时间就会列在同一页上。剩下的额度能不能撑到重置，Aiotto 会按你最近的用量估算；撑不到的，会写明大约什么时候用完。
 
 <p align="center">
-  <img src="assets/readme-accounts.png" alt="Aiotto 账号管理：查看额度、重置时间与账号切换入口" width="1100" />
+  <img src="assets/readme-accounts-overview.jpg" alt="账号页，显示三个 Codex 账号的 5 小时额度、每周额度、剩余走势、本周期用量和重置卡" width="1100" />
 </p>
 
-<p align="center"><sub>较早版本的界面示例，账号信息已掩码；分组等新版布局以实际安装界面为准。</sub></p>
+<p align="center"><sub>账号页。图中开着隐私模式，邮箱和名称都打了码。</sub></p>
 
-已有账号数据可从 JSON 文件导入，先预览、再选择；重复账号默认跳过，导入不会切换当前账号。支持 Aiotto 备份及部分 Codex、New API、Sub2API、Cockpit Tools 的 Codex / ChatGPT OAuth 凭据格式，实际可用性仍需认证确认。
+要换账号，点卡片上的「切换账号」，确认之后 Aiotto 会换好登录信息，并重新打开 Codex。当前账号的额度低于你设定的数值时，它会弹窗提醒，推荐一个余量更多的账号；你不确认，它就不会切换。
 
-### 🦩 鹈鹕测智：把测试过程和结果留在一起
+重置卡还剩几张、哪天到期，也写在账号卡片上。额度用完后，使用一张就能恢复；打开「自动使用」，Aiotto 会在卡快到期时，或者每周额度用完时替你使用。
 
-选择已保存的 ChatGPT OAuth 账号，设置模型、思考强度和并行数，即可查看生成过程、结果详情与历史记录。支持取消、失败项重试和导出，便于回看不同测试的输出。
+账号可以从文件导入。Codex 的 auth.json、Aiotto 自己的备份，以及 New API、Sub2API、Cockpit Tools 导出的文件都能识别，导入前会先列出里面的账号，由你挑选。
 
-测试会发起真实请求并消耗相应额度。凭据失效时需要重新授权，结果仅供本次任务参考。
+### 第三方模型
 
-### ⏰ 额度预热：按账号安排，执行后核对
-
-预热计划可绑定账号，选择自动或固定模型，并按组安排时间。支持先测试计划、检查时间冲突、查看下次执行时间和最近结果。执行详情展示请求前后的额度窗口采样，区分已确认、已启动与待确认状态。
-
-运行时需保持 Aiotto 开启、电脑唤醒并联网。**预热不保证额度刷新、延长或重置，窗口变化以服务端为准。**
-
-<details>
-<summary>📦 供应商管理、用量统计与日常维护</summary>
-
-### 供应商多了，模型仍然好找
-
-按名称或 ID 搜索模型，按命名空间分类、仅看已选，或批量选择当前筛选结果。供应商配置可导入、导出；新增导入项默认停用，核对后再启用。
-
-连接测试会发起真实流式请求，也可依次测试已配置模型的供应商，查看本轮最快结果。测速可能消耗额度；订阅账号额度、API 余额和本地折算费用分别呈现。
+添加供应商，再打开智能路由，第三方模型就会和官方模型一起出现在 Codex 的模型列表里。你选了哪个模型，请求就发往哪一家，不用自己改配置文件。聊到一半也可以换模型，兼容的消息和工具结果会保留下来，具体范围见[模型能力对照](#capabilities)。
 
 <p align="center">
-  <img src="assets/readme-relays.png" alt="Aiotto 供应商管理：模型、连接状态与延迟" width="1100" />
+  <img src="assets/readme-providers-workspace.jpg" alt="供应商页，显示智能路由概况，以及各供应商近 30 天的请求情况、测速结果、请求占比、余额和默认模型" width="1100" />
 </p>
 
-### 用量与缓存，回看有依据
+<p align="center"><sub>供应商页。一根竖条代表一天，越高表示请求越多，颜色是当天的成功率。</sub></p>
 
-按官方或供应商、模型和日期筛选，查看每个请求的输入、输出、总 Token、缓存、延迟、状态及折算金额。统计异常和额度缓存整理会显示状态反馈；实际账单以供应商为准。
+Aiotto 预设了 30 多家供应商，DeepSeek、智谱 GLM、Kimi、阿里云百炼（通义千问）、MiniMax、火山方舟、小米 MiMo、SiliconFlow、OpenRouter、Anthropic、Gemini、Grok、Groq 和 Mistral 都在其中。填好 API Key，选好模型，就可以用了。没有预设的服务，只要兼容 OpenAI 或 Claude 协议，填上地址也能接入。
 
-macOS 可按需开启会话内 Token 与缓存统计，查看本轮用量和上下文占用。开启后需重启 Codex，停用后也需重启才能彻底关闭。
+没有 ChatGPT 账号，可以打开「虚拟账号登录」，在 Codex 里使用自己接入的模型。官方模型仍然要用官方账号。
 
-### 会话和数据，按需整理
+想知道哪家更稳定，看近 30 天的请求记录就大致有数了，上次测速、余额和默认模型也列在旁边。请求发出去以后，可以在「实时流向」里看它走到了哪一步；最近 24 小时的请求记在「请求历史」里，失败的会注明是哪个环节出了问题。
 
-按内容、目录或 ID 搜索会话，用对话目录定位长对话；支持置顶、继续、批量归档、恢复和导出。归档或恢复后如提示目录未完全同步，请勿重复执行。
+担心某一家临时出故障，可以把 2 到 8 个模型编成故障转移组，在 Codex 里像普通模型一样选用。如果首选模型还没输出内容就失败了，而且错误允许重试，Aiotto 会换下一个再试一次。目前只支持纯文本任务。
 
-存储树图和排行帮助定位大文件。永久清理前创建安全备份，并保护活跃、置顶、运行中和近期会话；备份中心支持查看快照和按覆盖范围恢复。
+### 桌面浮窗
 
-### 状态与诊断，随时可查
+在「桌面显示」里打开浮窗，不用回到主窗口，也能看到各账号还剩多少额度。一个圆环对应一个账号，鼠标移上去，会显示重置时间等详细信息。
 
-不打开主窗口，也能在 macOS 状态栏查看当前与其他账号的额度、精确重置时间、倒计时和最近会话，以及各供应商的状态、协议、网络方式与延迟。隐私模式会隐藏敏感信息，保留切换入口。
+<p align="center">
+  <img src="assets/readme-desktop-quota.png" alt="桌面浮窗，包括浅色、双环和小机器人三种横向样式，以及贴靠在屏幕右侧并展开详情的样式" width="1100" />
+</p>
 
-维护页可检查账号、供应商和运行状态，导出或发送脱敏诊断并获得诊断编号。Skills / MCP 页面可查看本地清单、来源、配置和状态。
+<p align="center"><sub>左边是三种横向样式，右边是贴在屏幕边缘、展开详情时的样子。</sub></p>
 
-OpenAI 服务状态页展示官方服务是否降级或中断，以及事故处理更新；应用更新入口可检查 Aiotto 新版本。
+圆环中间可以放品牌图标，也可以放一个小机器人。小机器人有 18 种外形、8 种性格，额度用完时，嘴角会往下撇。
 
-</details>
+浮窗可以贴在屏幕边缘，也可以悬浮在桌面上，横排竖排都行。贴边时它会自动收起，有应用全屏时会隐藏。额度低于设定值，或者重置后恢复时，Aiotto 可以发系统通知。在 macOS 上，额度也能显示在菜单栏里。
+
+### 用量统计
+
+统计页记着你每天用了多少 Token，又用在了哪些模型上。可以按日期、模型或供应商来看，请求数、缓存命中率和输出速度也都有；要查某一次请求，页面下方有明细。
+
+<p align="center">
+  <img src="assets/readme-usage-report.png" alt="统计页，显示 Token 总量、请求数、API 等价估算、缓存命中率和输出速度，右下角为月度报告" width="1100" />
+</p>
+
+<p align="center"><sub>统计页，右下角是月报。</sub></p>
+
+用量会按 API 价格折算成美元，各个模型的单价可以自己改。这个数字只供参考，不是实际账单。月报和年报可以导出成图片，模型和供应商的名称默认隐藏。
+
+### 会话与存储
+
+以前的会话可以按内容、目录或会话 ID 查找，找到后点「在终端继续」，就能接着往下聊。暂时用不到的先归档，以后还可以恢复。永久删除之前，Aiotto 会先备份。
+
+存储页会列出哪些会话最占空间、哪些内容可以清理。活跃、置顶和正在运行的会话，以及最近 7 天更新过的会话，都不会出现在清理名单里。
+
+### 其他功能
+
+<p align="center">
+  <img src="assets/readme-dashboard.png" alt="仪表盘，显示账号、供应商、会话和存储概况，以及当前额度、用量趋势、运行状态、模型速度和最近会话" width="1100" />
+</p>
+
+<p align="center"><sub>仪表盘，打开 Aiotto 最先看到的就是这一页。</sub></p>
+
+| 功能 | 说明 |
+| --- | --- |
+| 仪表盘 | 额度、用量趋势、模型速度和最近的会话都在这一页。额度有电池、水球等 6 种样式可选。 |
+| 鹈鹕测智 | 让账号画一只骑自行车的鹈鹕，从画出来的结果看模型的表现。可以选几个账号各画一张来比较，模型、思考强度和题目也都能换。测试会消耗真实额度。 |
+| OpenAI 状态 | 查看官方服务现在是否正常、近 90 天的记录和故障的处理进展。服务出现异常或恢复时，可以收到通知。 |
+| 额度预热 | 到了设定的时间，用指定的账号发一条很短的请求，并记下前后的额度窗口。那时 Aiotto 要在运行，电脑不能休眠。预热不会增加额度，也不保证额度窗口会变化。 |
+| 精选增强 | 在 Codex 的回复下方显示这次用了多少 Token、缓存命中率是多少，默认关闭。 |
+| Skills&nbsp;/&nbsp;MCP&nbsp;&nbsp;&nbsp; | 列出这台电脑上安装的 Skills 和 MCP，以及它们的来源和状态。 |
+| 维护工具 | 诊断问题，清理数据，导出日志。Codex 没有响应时，也可以在这里重启或强制关闭它。 |
+
+### 平台差异
+
+大部分功能在两个系统上都有，不同之处如下。
+
+| 项目 | macOS | Windows |
+| --- | --- | --- |
+| 菜单栏与托盘 | 在菜单栏显示额度，有 6 种图标样式 | 通过托盘图标打开或退出应用 |
+| Google（Antigravity）账号 | 查看额度、切换账号 | 不支持 |
+| 精选增强 | 支持 | 不支持 |
+
+<a id="install"></a>
+
+## 下载与安装
+
+支持 macOS 12 Monterey 及以上版本（Apple 芯片和 Intel 芯片用同一个安装包），以及 Windows 10/11 x64。
+
+### macOS
+
+1. 在[最新发布页](https://github.com/ShawnZhuge/aiotto/releases/latest)下载文件名以 `_universal.dmg` 结尾的安装包。
+2. 打开安装包，把 Aiotto 拖进「应用程序」文件夹。
+
+首次打开可能出现系统安全提示。请先确认安装包是从本项目的 GitHub Release 下载的，再到 Finder 里右键点击 Aiotto，选择「打开」。如果还是打不开，在终端里执行：
+
+```bash
+xattr -cr /Applications/Aiotto.app
+```
+
+### Windows
+
+1. 在[最新发布页](https://github.com/ShawnZhuge/aiotto/releases/latest)下载文件名以 `Windows-x64-Setup.exe` 结尾的安装程序。
+2. 运行安装程序，按提示完成安装。
+
+首次打开可能出现系统安全提示。如果被 Windows 拦下，点「更多信息」，核对应用名称和下载来源，确认无误后再继续运行。
+
+<a id="start"></a>
+
+## 开始使用
+
+开始之前，请先安装 Codex 桌面端。
+
+1. 在「账号管理」里点「添加账号」，到浏览器中完成 ChatGPT 官方登录。没有 ChatGPT 账号的话，跳过这一步。
+2. 在「供应商管理」里点「添加连接」，选一个预设，填好 API Key，勾选要用的模型。
+3. 打开同一页顶部的「Codex 智能路由」。Codex 会重启一次，之后就能在模型列表里选到刚接入的模型。如果没有登录 ChatGPT，Aiotto 会先询问你，得到同意后再临时启用虚拟账号。
+
+只用官方模型的话，做完第一步就可以了。
+
+> [!TIP]
+> 智能路由打开时不能添加供应商。需要添加的话，先把它关掉，加好以后再打开。
+
+<a id="faq"></a>
+
+## 常见问题
+
+### 额度不够时，会自动切换账号吗？
+
+不会。Aiotto 会提醒你，并推荐一个余量更多的账号，你确认之后才会切换。
+
+### 打开智能路由后，还能用官方模型吗？
+
+可以。官方模型用的仍是你自己的账号和额度。第三方请求失败时，Aiotto 会告诉你原因，不会擅自改用官方额度。
+
+### 没有 ChatGPT 账号可以用吗？
+
+可以。打开「虚拟账号登录」，就能在 Codex 里使用自己接入的模型。这时模型列表里没有官方模型，生图等官方功能也需要官方账号。
+
+### 手机上能用接入的模型吗？
+
+可以。先按照 Codex 官方的步骤把手机和电脑配对，再用同一个 ChatGPT 账号在手机上操作电脑里的会话，模型列表里就会有你接入的第三方模型。使用期间，电脑和 Aiotto 都要开着。
+
+### 关掉窗口后，Aiotto 为什么还在运行？
+
+额度提醒和智能路由都要在后台工作，所以关掉窗口只是隐藏了主界面。想完全退出，请在 macOS 菜单栏或 Windows 托盘里选择「退出」。
+
+<a id="privacy"></a>
+
+### Aiotto 会上传哪些数据？
+
+账号登录信息、API Key 和会话内容都存在你的电脑上，不会上传到项目服务器。模型请求由你的电脑直接发给所选的供应商。
+
+Aiotto 会统计有多少台设备在使用，为此在启动时和运行期间（大约每 5 分钟一次）向项目服务器发送设备信息，包括随机生成的设备编号和校验密钥、操作系统及版本、处理器架构、应用版本和主机名。这项统计目前无法关闭。诊断信息只在你点击「发送诊断」之后才会上传，上传前会先脱敏。
 
 <a id="capabilities"></a>
 
-## 能接哪些模型，能做哪些事？
+## 模型能力对照
 
-Aiotto 支持 Responses、Chat Completions 和 Anthropic Messages。接入时选择对应协议，再按模型确认工具和多模态能力。
+读写文件、应用补丁、调用 MCP、识别图片、联网搜索，各家模型的支持程度不一样。下面的表格按三种协议和各家供应商整理了测试结果，数据截至 2026 年 9 月。供应商的服务时有调整，请以实际情况为准。
 
-**✅ 原生保留　🔄 桥接可用　⚠️ 有限制或未通过　⬜ 尚未确认　🚫 该路径不提供**
+<details>
+<summary>查看完整对照表</summary>
 
-原生与桥接都可以完成各自已验证的任务，具体限制见备注。⚠️ 和 ⬜ 不列为支持承诺，⬜ 也不等于不支持。先找到自己的厂商和套餐，再对照协议与能力。
+✅ 原样保留　🔄 转换后可用　⚠️ 有限制或未通过　⬜ 尚未确认　🚫 不提供
+
+✅ 和 🔄 都能完成已验证的任务，区别在于请求是原样发给供应商，还是先由 Aiotto 转换成对方支持的格式，具体限制见备注。标着 ⚠️ 或 ⬜ 的能力，不能当作已经支持；⬜ 只是还没有确认，并不是不支持。查的时候，先找到自己用的厂商和套餐，再看对应的协议和各项能力。
 
 ### 三协议能力一览
 
-Responses 下分官方账号与第三方接入两条路径；它们属于同一协议，但可用能力不同。表格先区分接入方式，再说明各自的支持范围。
+官方账号和第三方供应商都可以使用 Responses 协议，但支持的能力有所不同，因此分作两列。
 
 <table>
 <thead>
 <tr><th rowspan="2" scope="col">能力</th><th colspan="2" scope="colgroup">Responses</th><th rowspan="2" scope="col">Chat Completions</th><th rowspan="2" scope="col">Anthropic Messages</th></tr>
-<tr><th scope="col">官方账号 · 透传</th><th scope="col">第三方接入</th></tr>
+<tr><th scope="col">官方账号<br><sub>透传</sub></th><th scope="col">第三方接入</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">文本对话</th><td>✅</td><td>✅</td><td>🔄</td><td>🔄</td></tr>
 <tr><th scope="row">流式回答与结束状态</th><td>✅</td><td>✅</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">推理档位</th><td>✅ 按官方模型</td><td>✅ / 🔄 按型号</td><td>🔄 按型号</td><td>🔄 按型号</td></tr>
-<tr><th scope="row">函数工具与结果回传</th><td>✅</td><td>✅ / 🔄 按目标</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">多个工具并行调用</th><td>✅ 按模型</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">Apply Patch 代码补丁</th><td>✅</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">工具分组（Namespace）</th><td>✅</td><td>✅ / 🔄 按目标</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">动态工具发现（Tool Search）</th><td>✅ 按入口</td><td>✅ / 🔄 部分目标</td><td>⚠️ 工具发现按型号</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">JSON 回答</th><td>✅ 按模型</td><td>✅ 已验证目标</td><td>🔄 按型号</td><td>🔄 按型号</td></tr>
-<tr><th scope="row">严格结构化输出（JSON Schema）</th><td>✅ 按模型</td><td>⚠️ 按目标与入口</td><td>⚠️ 部分上游拒绝</td><td>⚠️ 按目标与入口</td></tr>
-<tr><th scope="row">图片理解</th><td>✅ 按模型</td><td>✅ 已验证目标</td><td>🔄 已验证目标</td><td>🔄 已验证目标</td></tr>
-<tr><th scope="row">PDF 直接输入</th><td>✅ 按入口</td><td>⚠️ 部分接口已验证</td><td>🚫 标准直接路径</td><td>⚠️ 部分桥接接口已验证</td></tr>
-<tr><th scope="row">联网搜索与来源引用</th><td>✅ 按服务</td><td>✅ / 🔄 按搜索服务</td><td>🔄 按搜索服务</td><td>🔄 按搜索服务</td></tr>
+<tr><th scope="row">推理档位</th><td>✅<br><sub>视模型而定</sub></td><td>✅ / 🔄<br><sub>视型号而定</sub></td><td>🔄<br><sub>视型号而定</sub></td><td>🔄<br><sub>视型号而定</sub></td></tr>
+<tr><th scope="row">函数调用与结果回传</th><td>✅</td><td>✅ / 🔄<br><sub>视型号而定</sub></td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="row">多个工具并行调用</th><td>✅<br><sub>视模型而定</sub></td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">Apply Patch 代码补丁</th><td>✅</td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">工具分组<br><sub>Namespace</sub></th><td>✅</td><td>✅ / 🔄<br><sub>视型号而定</sub></td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="row">动态工具发现<br><sub>Tool Search</sub></th><td>✅<br><sub>视入口而定</sub></td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>⚠️<br><sub>视型号而定</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">JSON 回答</th><td>✅<br><sub>视模型而定</sub></td><td>✅<br><sub>限已验证型号</sub></td><td>🔄<br><sub>视型号而定</sub></td><td>🔄<br><sub>视型号而定</sub></td></tr>
+<tr><th scope="row">严格结构化输出<br><sub>JSON Schema</sub></th><td>✅<br><sub>视模型而定</sub></td><td>⚠️<br><sub>视接入而定</sub></td><td>⚠️<br><sub>部分供应商会拒绝</sub></td><td>⚠️<br><sub>视接入而定</sub></td></tr>
+<tr><th scope="row">图片理解</th><td>✅<br><sub>视模型而定</sub></td><td>✅<br><sub>限已验证型号</sub></td><td>🔄<br><sub>限已验证型号</sub></td><td>🔄<br><sub>限已验证型号</sub></td></tr>
+<tr><th scope="row">PDF 直接输入</th><td>✅<br><sub>视入口而定</sub></td><td>⚠️<br><sub>部分接口通过</sub></td><td>🚫<br><sub>标准接口不支持</sub></td><td>⚠️<br><sub>部分转换接口通过</sub></td></tr>
+<tr><th scope="row">联网搜索与来源引用</th><td>✅<br><sub>视服务而定</sub></td><td>✅ / 🔄<br><sub>视服务而定</sub></td><td>🔄<br><sub>视服务而定</sub></td><td>🔄<br><sub>视服务而定</sub></td></tr>
 <tr><th scope="row">同模型多轮对话</th><td>✅</td><td>✅ / 🔄</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">跨模型可见历史</th><td>✅ 官方模型间</td><td>🔄</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">私有推理与加密状态</th><td>✅ 同一模型内保留</td><td>⚠️ 限已测接入</td><td>🚫 跨协议迁移</td><td>⚠️ 限已测接入</td></tr>
-<tr><th scope="row">取消后继续、错误回传</th><td>✅</td><td>✅ / 🔄 按目标</td><td>🔄 按目标</td><td>🔄 按目标</td></tr>
-<tr><th scope="row">Token / 缓存用量回传</th><td>✅ 上游提供字段</td><td>✅ / 🔄 上游提供字段</td><td>🔄 上游提供字段</td><td>🔄 上游提供字段</td></tr>
-<tr><th scope="row">官方生图 / 编辑入口</th><td>✅ 独立服务</td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
-<tr><th scope="row">官方实时语音入口</th><td>⚠️ 透传；服务受限</td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
+<tr><th scope="row">更换模型后的可见历史</th><td>✅<br><sub>官方模型之间</sub></td><td>🔄</td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="row">私有推理与加密状态</th><td>✅<br><sub>限同一模型内</sub></td><td>⚠️<br><sub>仅限已测接入</sub></td><td>🚫<br><sub>不能跨协议迁移</sub></td><td>⚠️<br><sub>仅限已测接入</sub></td></tr>
+<tr><th scope="row">取消后继续与错误回传</th><td>✅</td><td>✅ / 🔄<br><sub>视型号而定</sub></td><td>🔄<br><sub>视型号而定</sub></td><td>🔄<br><sub>视型号而定</sub></td></tr>
+<tr><th scope="row">Token / 缓存用量回传</th><td>✅<br><sub>以返回值为准</sub></td><td>✅ / 🔄<br><sub>以返回值为准</sub></td><td>🔄<br><sub>以返回值为准</sub></td><td>🔄<br><sub>以返回值为准</sub></td></tr>
+<tr><th scope="row">官方生图 / 编辑入口</th><td>✅<br><sub>独立服务</sub></td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
+<tr><th scope="row">官方实时语音入口</th><td>⚠️<br><sub>服务受限</sub></td><td>🚫</td><td>🚫</td><td>🚫</td></tr>
 </tbody>
 </table>
 
-官方列描述账号原生路径的保留方式，实际能力依赖账号权益、Codex 入口和服务状态。第三方列表示已有适配的范围，不能据此推断任意型号都支持。正确输出一段 JSON 不等于通过严格 JSON Schema；保留图片入口也不等于模型能看懂图片。
+官方账号的请求会原样透传，实际能用哪些能力，还取决于账号权益、Codex 的入口和当时的服务状态。第三方各列只反映已经适配的范围，并不代表所有型号都支持；同一型号经由不同的供应商接入，结果也可能不同。能输出 JSON，不等于支持严格的 JSON Schema；能上传图片，也不等于模型看得懂图片。
 
 <details>
-<summary>🛠️ 桌面工具、协作与扩展能力</summary>
+<summary>桌面工具、协作与扩展能力</summary>
 
-这些能力由 Codex 或已连接的工具执行。Aiotto 负责传递调用、结果与任务上下文；需要宿主提供入口、权限和服务，不是模型自带的服务器工具。
+这些能力由 Codex 或已连接的工具执行，Aiotto 负责传递调用、结果和任务上下文。它们需要 Codex 提供相应的入口、权限和服务，并不是模型服务端自带的工具。
 
 <table>
 <thead>
 <tr><th rowspan="2" scope="col">能力</th><th colspan="2" scope="colgroup">Responses</th><th rowspan="2" scope="col">Chat Completions</th><th rowspan="2" scope="col">Anthropic Messages</th></tr>
-<tr><th scope="col">官方账号 · 透传</th><th scope="col">第三方接入</th></tr>
+<tr><th scope="col">官方账号<br><sub>透传</sub></th><th scope="col">第三方接入</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">本地文件读取、代码检索与 Shell</th><td>✅</td><td>✅ / 🔄</td><td>🔄</td><td>🔄</td></tr>
-<tr><th scope="row">Skills 与项目规则读取</th><td>✅</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">MCP / 插件工具调用</th><td>✅ 按连接</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">浏览器打开、读页与截图</th><td>✅ 按入口</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">电脑操作（计算器等）</th><td>✅ 按入口</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>⚠️ 按目标</td></tr>
-<tr><th scope="row">网站工具（WebMCP）</th><td>✅ 按入口</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>⚠️ 按目标</td></tr>
-<tr><th scope="row">子任务创建、等待与结果续接</th><td>✅</td><td>🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">PTY 终端中断与恢复</th><td>✅</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>⚠️ 按目标</td></tr>
-<tr><th scope="row">只读代码审查</th><td>✅</td><td>✅ / 🔄 部分目标</td><td>🔄 部分目标</td><td>🔄 部分目标</td></tr>
-<tr><th scope="row">Goal 持续任务</th><td>✅ 按入口</td><td>⚠️ 部分生命周期已验证</td><td>⚠️ 部分生命周期已验证</td><td>⚠️ 部分生命周期已验证</td></tr>
-<tr><th scope="row">自动任务创建与定时执行</th><td>✅ 按入口</td><td>⬜ 定时执行未确认</td><td>⚠️ 创建已验证；定时执行未确认</td><td>⚠️ 定时执行未确认</td></tr>
-<tr><th scope="row">审批、沙箱与拒绝处理</th><td>✅ 按宿主策略</td><td>⚠️ 按具体任务验证</td><td>⚠️ 按具体任务验证</td><td>⚠️ 按具体任务验证</td></tr>
-<tr><th scope="row">Plan / Worktree 界面入口</th><td>✅ 按宿主版本</td><td>⬜ 不作逐模型承诺</td><td>⬜ 不作逐模型承诺</td><td>⬜ 不作逐模型承诺</td></tr>
-<tr><th scope="row">Memory / Hooks</th><td>✅ 按宿主配置</td><td>⬜ 不作逐模型承诺</td><td>⬜ 不作逐模型承诺</td><td>⬜ 不作逐模型承诺</td></tr>
-<tr><th scope="row">生成文件与可点击预览</th><td>✅ 按宿主入口</td><td>⚠️ 文件生成不等于可预览</td><td>⚠️ 文件生成不等于可预览</td><td>⚠️ 文件生成不等于可预览</td></tr>
-<tr><th scope="row">上游托管 File Search / Remote MCP / Code Execution</th><td>✅ 按官方入口</td><td>⬜ 依赖上游，尚未确认</td><td>🚫 未作等价映射</td><td>🚫 未作等价映射</td></tr>
+<tr><th scope="row">Skills 与项目规则读取</th><td>✅</td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">MCP / 插件工具调用</th><td>✅<br><sub>视连接而定</sub></td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">浏览器打开网页、读取与截图</th><td>✅<br><sub>视入口而定</sub></td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">电脑操作（计算器等）</th><td>✅<br><sub>视入口而定</sub></td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>⚠️<br><sub>视型号而定</sub></td></tr>
+<tr><th scope="row">网站工具<br><sub>WebMCP</sub></th><td>✅<br><sub>视入口而定</sub></td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>⚠️<br><sub>视型号而定</sub></td></tr>
+<tr><th scope="row">子任务的创建、等待与结果返回</th><td>✅</td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">终端（PTY）中断与恢复</th><td>✅</td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>⚠️<br><sub>视型号而定</sub></td></tr>
+<tr><th scope="row">只读代码审查</th><td>✅</td><td>✅ / 🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td><td>🔄<br><sub>部分型号</sub></td></tr>
+<tr><th scope="row">Goal 持续任务</th><td>✅<br><sub>视入口而定</sub></td><td>⚠️<br><sub>部分流程已验证</sub></td><td>⚠️<br><sub>部分流程已验证</sub></td><td>⚠️<br><sub>部分流程已验证</sub></td></tr>
+<tr><th scope="row">自动任务的创建与定时执行</th><td>✅<br><sub>视入口而定</sub></td><td>⬜<br><sub>定时执行未确认</sub></td><td>⚠️<br><sub>仅验证了创建</sub></td><td>⚠️<br><sub>定时执行未确认</sub></td></tr>
+<tr><th scope="row">审批、沙箱与拒绝处理</th><td>✅<br><sub>视策略而定</sub></td><td>⚠️<br><sub>视具体任务而定</sub></td><td>⚠️<br><sub>视具体任务而定</sub></td><td>⚠️<br><sub>视具体任务而定</sub></td></tr>
+<tr><th scope="row">Plan / Worktree 界面入口</th><td>✅<br><sub>视版本而定</sub></td><td>⬜<br><sub>未逐一确认</sub></td><td>⬜<br><sub>未逐一确认</sub></td><td>⬜<br><sub>未逐一确认</sub></td></tr>
+<tr><th scope="row">Memory / Hooks</th><td>✅<br><sub>视配置而定</sub></td><td>⬜<br><sub>未逐一确认</sub></td><td>⬜<br><sub>未逐一确认</sub></td><td>⬜<br><sub>未逐一确认</sub></td></tr>
+<tr><th scope="row">生成文件与预览</th><td>✅<br><sub>视入口而定</sub></td><td>⚠️<br><sub>不一定能预览</sub></td><td>⚠️<br><sub>不一定能预览</sub></td><td>⚠️<br><sub>不一定能预览</sub></td></tr>
+<tr><th scope="row">供应商托管的服务<br><sub>File Search、Remote MCP<br>Code Execution</sub></th><td>✅<br><sub>视入口而定</sub></td><td>⬜<br><sub>视供应商而定</sub></td><td>🚫<br><sub>没有对应的转换</sub></td><td>🚫<br><sub>没有对应的转换</sub></td></tr>
 </tbody>
 </table>
 
-本地文件搜索、连接的 MCP、Shell 与上游托管服务是不同路径。🚫 不排除调用独立工具完成任务；自动任务的预览卡不等于已创建，更不等于已按时执行。
+本地文件搜索、已连接的 MCP 和 Shell，与供应商托管的同类服务是两回事；标为 🚫 的能力，仍有可能借助独立工具完成。自动任务显示了预览卡片，不代表任务已经创建，更不代表已经按时执行。
 
 </details>
 
 ### 按厂商查看能力
 
-总览中直接列出全部厂商，保留中国厂商、美国厂商和接入平台分区。同厂商的不同套餐/API 分别列行；Chat 表示 Chat Completions，Messages 表示 Anthropic Messages。带编号的标记有使用条件，详见下方型号表；排列顺序不代表能力高低。
+同一厂商的不同套餐或 API 分行列出。表中的 Chat 指 Chat Completions，Messages 指 Anthropic Messages；带编号的标记附有使用条件，可在下方的型号表中查到。排列顺序不代表能力高低。
 
 <table id="provider-capability-matrix">
 <thead><tr><th>厂商</th><th>接入</th><th>文件</th><th>补丁</th><th>MCP</th><th>子任务</th><th>图片</th><th>续聊</th></tr></thead>
@@ -275,7 +332,7 @@ Responses 下分官方账号与第三方接入两条路径；它们属于同一�
 </table>
 
 <details>
-<summary>查看其余能力：所有厂商统一对照</summary>
+<summary>更多能力对照</summary>
 
 **工具与桌面操作**
 
@@ -283,8 +340,8 @@ Responses 下分官方账号与第三方接入两条路径；它们属于同一�
 <thead><tr><th>厂商</th><th>接入</th><th>Skills</th><th>浏览器</th><th>电脑操作</th><th>审查</th></tr></thead>
 <tbody><tr><th colspan="6">中国厂商</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>DeepSeek</strong></th><td>API <sup><a href="#provider-scope-1" aria-label="查看适用范围 1">1</a></sup><br><sub>Chat</sub></td><td>🔄</td><td>⚠️<br><sub>部分</sub></td><td>🔄</td><td>🔄</td></tr>
-<tr><td>API <sup><a href="#provider-scope-2" aria-label="查看适用范围 2">2</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⚠️<br><sub>部分</sub></td><td>🔄</td><td>🔄</td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>DeepSeek</strong></th><td>API <sup><a href="#provider-scope-1" aria-label="查看适用范围 1">1</a></sup><br><sub>Chat</sub></td><td>🔄</td><td>⚠️<br><sub>部分通过</sub></td><td>🔄</td><td>🔄</td></tr>
+<tr><td>API <sup><a href="#provider-scope-2" aria-label="查看适用范围 2">2</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⚠️<br><sub>部分通过</sub></td><td>🔄</td><td>🔄</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2"><strong>阿里千问</strong></th><td>Token Plan <sup><a href="#provider-scope-3" aria-label="查看适用范围 3">3</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜</td><td>⬜</td><td>⬜</td></tr>
@@ -300,18 +357,18 @@ Responses 下分官方账号与第三方接入两条路径；它们属于同一�
 <tr><th scope="rowgroup" rowspan="1"><strong>小米</strong></th><td>Token Plan <sup><a href="#provider-scope-7" aria-label="查看适用范围 7">7</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⚠️<br><sub>未通过</sub></td><td>⚠️<br><sub>未通过</sub></td><td>🔄</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>MiniMax</strong></th><td>Token Plan <sup><a href="#provider-scope-8" aria-label="查看适用范围 8">8</a></sup><br><sub>Messages</sub></td><td>🔄</td><td>🔄</td><td>⚠️<br><sub>部分</sub></td><td>⚠️<br><sub>未通过</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>MiniMax</strong></th><td>Token Plan <sup><a href="#provider-scope-8" aria-label="查看适用范围 8">8</a></sup><br><sub>Messages</sub></td><td>🔄</td><td>🔄</td><td>⚠️<br><sub>部分通过</sub></td><td>⚠️<br><sub>未通过</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>火山引擎</strong></th><td>Coding Plan <sup><a href="#provider-scope-9" aria-label="查看适用范围 9">9</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜</td><td>🔄</td><td>⚠️<br><sub>部分</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>火山引擎</strong></th><td>Coding Plan <sup><a href="#provider-scope-9" aria-label="查看适用范围 9">9</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜</td><td>🔄</td><td>⚠️<br><sub>部分通过</sub></td></tr>
 </tbody>
 <tbody><tr><th colspan="6">美国厂商</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>官方账号 <sup><a href="#provider-scope-10" aria-label="查看适用范围 10">10</a></sup><br><sub>Responses</sub></td><td>✅</td><td>✅<br><sub>按入口</sub></td><td>✅<br><sub>按入口</sub></td><td>✅</td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>官方账号 <sup><a href="#provider-scope-10" aria-label="查看适用范围 10">10</a></sup><br><sub>Responses</sub></td><td>✅</td><td>✅<br><sub>视入口而定</sub></td><td>✅<br><sub>视入口而定</sub></td><td>✅</td></tr>
 <tr><td>第三方 API <sup><a href="#provider-scope-11" aria-label="查看适用范围 11">11</a></sup><br><sub>Responses</sub></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Anthropic</strong></th><td>第三方 API <sup><a href="#provider-scope-12" aria-label="查看适用范围 12">12</a></sup><br><sub>Messages</sub></td><td>🔄</td><td>🔄</td><td>⚠️<br><sub>部分</sub></td><td>⚠️<br><sub>未通过</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Anthropic</strong></th><td>第三方 API <sup><a href="#provider-scope-12" aria-label="查看适用范围 12">12</a></sup><br><sub>Messages</sub></td><td>🔄</td><td>🔄</td><td>⚠️<br><sub>部分通过</sub></td><td>⚠️<br><sub>未通过</sub></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="1"><strong>Google</strong></th><td>第三方 API <sup><a href="#provider-scope-13" aria-label="查看适用范围 13">13</a></sup><br><sub>Messages</sub></td><td>🔄<br><sub>历史记录</sub></td><td>🔄<br><sub>历史记录</sub></td><td>⬜</td><td>🔄<br><sub>历史记录</sub></td></tr>
@@ -328,54 +385,54 @@ Responses 下分官方账号与第三方接入两条路径；它们属于同一�
 </tbody>
 </table>
 
-**发现、推理与搜索**
+**网站工具、推理、PDF 与搜索**
 
 <table id="provider-media-matrix">
 <thead><tr><th>厂商</th><th>接入</th><th>网站工具</th><th>推理</th><th>PDF</th><th>搜索</th></tr></thead>
 <tbody><tr><th colspan="6">中国厂商</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>DeepSeek</strong></th><td>API <sup><a href="#provider-scope-1" aria-label="查看适用范围 1">1</a></sup><br><sub>Chat</sub></td><td>🔄</td><td>🔄<br><sub>接口</sub></td><td>🚫<br><sub>标准直接路径</sub></td><td>⬜<br><sub>搜索使用未确认</sub></td></tr>
-<tr><td>API <sup><a href="#provider-scope-2" aria-label="查看适用范围 2">2</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜<br><sub>独立档位验证</sub></td><td>⚠️<br><sub>未确认可用</sub></td><td>⬜<br><sub>搜索使用未确认</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>DeepSeek</strong></th><td>API <sup><a href="#provider-scope-1" aria-label="查看适用范围 1">1</a></sup><br><sub>Chat</sub></td><td>🔄</td><td>🔄<br><sub>仅接口</sub></td><td>🚫<br><sub>标准接口不支持</sub></td><td>⬜<br><sub>使用未确认</sub></td></tr>
+<tr><td>API <sup><a href="#provider-scope-2" aria-label="查看适用范围 2">2</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>⬜<br><sub>各档位未分别验证</sub></td><td>⚠️<br><sub>未确认可用</sub></td><td>⬜<br><sub>使用未确认</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>阿里千问</strong></th><td>Token Plan <sup><a href="#provider-scope-3" aria-label="查看适用范围 3">3</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⬜<br><sub>分档验证</sub></td><td>⬜</td><td>⬜</td></tr>
-<tr><td>第三方 API <sup><a href="#provider-scope-4" aria-label="查看适用范围 4">4</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⚠️<br><sub>历史接口通过；后续阻塞</sub></td><td>⚠️<br><sub>未通过</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>阿里千问</strong></th><td>Token Plan <sup><a href="#provider-scope-3" aria-label="查看适用范围 3">3</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⬜<br><sub>各档位未分别验证</sub></td><td>⬜</td><td>⬜</td></tr>
+<tr><td>第三方 API <sup><a href="#provider-scope-4" aria-label="查看适用范围 4">4</a></sup><br><sub>Responses</sub></td><td>⬜</td><td>⚠️<br><sub>接口曾通过，后来受阻</sub></td><td>⚠️<br><sub>未通过</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>智谱</strong></th><td>Coding Plan <sup><a href="#provider-scope-5" aria-label="查看适用范围 5">5</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>未通过</sub></td><td>✅<br><sub>接口</sub></td><td>⚠️<br><sub>内容识别未通过</sub></td><td>⬜<br><sub>搜索使用未确认</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>智谱</strong></th><td>Coding Plan <sup><a href="#provider-scope-5" aria-label="查看适用范围 5">5</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>未通过</sub></td><td>✅<br><sub>仅接口</sub></td><td>⚠️<br><sub>内容识别未通过</sub></td><td>⬜<br><sub>使用未确认</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>月之暗面</strong></th><td>API <sup><a href="#provider-scope-6" aria-label="查看适用范围 6">6</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>接口</sub></td><td>⚠️<br><sub>上游拒绝</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>月之暗面</strong></th><td>API <sup><a href="#provider-scope-6" aria-label="查看适用范围 6">6</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>仅接口</sub></td><td>⚠️<br><sub>供应商拒绝</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>小米</strong></th><td>Token Plan <sup><a href="#provider-scope-7" aria-label="查看适用范围 7">7</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>接口</sub></td><td>⚠️<br><sub>上游拒绝</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>小米</strong></th><td>Token Plan <sup><a href="#provider-scope-7" aria-label="查看适用范围 7">7</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>仅接口</sub></td><td>⚠️<br><sub>供应商拒绝</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>MiniMax</strong></th><td>Token Plan <sup><a href="#provider-scope-8" aria-label="查看适用范围 8">8</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>部分</sub></td><td>⚠️<br><sub>high 通过；none 有偏差</sub></td><td>🔄<br><sub>接口</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>MiniMax</strong></th><td>Token Plan <sup><a href="#provider-scope-8" aria-label="查看适用范围 8">8</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>部分通过</sub></td><td>⚠️<br><sub>high 通过，none 有偏差</sub></td><td>🔄<br><sub>仅接口</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>火山引擎</strong></th><td>Coding Plan <sup><a href="#provider-scope-9" aria-label="查看适用范围 9">9</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>接口；实际推理档位未确认</sub></td><td>✅<br><sub>接口</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>火山引擎</strong></th><td>Coding Plan <sup><a href="#provider-scope-9" aria-label="查看适用范围 9">9</a></sup><br><sub>Responses</sub></td><td>🔄</td><td>✅<br><sub>仅接口，实际档位未确认</sub></td><td>✅<br><sub>仅接口</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody><tr><th colspan="6">美国厂商</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>官方账号 <sup><a href="#provider-scope-10" aria-label="查看适用范围 10">10</a></sup><br><sub>Responses</sub></td><td>✅<br><sub>按入口</sub></td><td>✅<br><sub>按模型</sub></td><td>✅<br><sub>按入口</sub></td><td>✅<br><sub>按服务</sub></td></tr>
-<tr><td>第三方 API <sup><a href="#provider-scope-11" aria-label="查看适用范围 11">11</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>部分</sub></td><td>⚠️<br><sub>高档存在偏差</sub></td><td>✅<br><sub>接口</sub></td><td>⬜<br><sub>搜索使用未确认</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="2"><strong>OpenAI</strong></th><td>官方账号 <sup><a href="#provider-scope-10" aria-label="查看适用范围 10">10</a></sup><br><sub>Responses</sub></td><td>✅<br><sub>视入口而定</sub></td><td>✅<br><sub>视模型而定</sub></td><td>✅<br><sub>视入口而定</sub></td><td>✅<br><sub>视服务而定</sub></td></tr>
+<tr><td>第三方 API <sup><a href="#provider-scope-11" aria-label="查看适用范围 11">11</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>部分通过</sub></td><td>⚠️<br><sub>高档位有偏差</sub></td><td>✅<br><sub>仅接口</sub></td><td>⬜<br><sub>使用未确认</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Anthropic</strong></th><td>第三方 API <sup><a href="#provider-scope-12" aria-label="查看适用范围 12">12</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>未通过</sub></td><td>🔄<br><sub>接口映射</sub></td><td>🔄<br><sub>接口</sub></td><td>🔄<br><sub>已测搜索链；按网关</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Anthropic</strong></th><td>第三方 API <sup><a href="#provider-scope-12" aria-label="查看适用范围 12">12</a></sup><br><sub>Messages</sub></td><td>⚠️<br><sub>未通过</sub></td><td>🔄<br><sub>经接口转换</sub></td><td>🔄<br><sub>仅接口</sub></td><td>🔄<br><sub>搜索流程已测，视网关而定</sub></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>Google</strong></th><td>第三方 API <sup><a href="#provider-scope-13" aria-label="查看适用范围 13">13</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>🔄<br><sub>接口；网关受限</sub></td><td>⚠️<br><sub>内容识别未通过</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>Google</strong></th><td>第三方 API <sup><a href="#provider-scope-13" aria-label="查看适用范围 13">13</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>🔄<br><sub>仅接口，网关受限</sub></td><td>⚠️<br><sub>内容识别未通过</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>xAI</strong></th><td>第三方 API <sup><a href="#provider-scope-14" aria-label="查看适用范围 14">14</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>部分</sub></td><td>✅<br><sub>接口</sub></td><td>⚠️<br><sub>上游拒绝</sub></td><td>⚠️<br><sub>按网关与搜索路径</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>xAI</strong></th><td>第三方 API <sup><a href="#provider-scope-14" aria-label="查看适用范围 14">14</a></sup><br><sub>Responses</sub></td><td>⚠️<br><sub>部分通过</sub></td><td>✅<br><sub>仅接口</sub></td><td>⚠️<br><sub>供应商拒绝</sub></td><td>⚠️<br><sub>视网关和搜索方式而定</sub></td></tr>
 </tbody>
 <tbody><tr><th colspan="6">接入平台</th></tr></tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>CommandCode</strong><br><small>接入平台</small></th><td>API <sup><a href="#provider-scope-15" aria-label="查看适用范围 15">15</a></sup><br><sub>Chat</sub></td><td>⬜</td><td>⬜<br><sub>分档验证</sub></td><td>🚫<br><sub>标准直接路径</sub></td><td>⬜</td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>CommandCode</strong><br><small>接入平台</small></th><td>API <sup><a href="#provider-scope-15" aria-label="查看适用范围 15">15</a></sup><br><sub>Chat</sub></td><td>⬜</td><td>⬜<br><sub>各档位未分别验证</sub></td><td>🚫<br><sub>标准接口不支持</sub></td><td>⬜</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="1"><strong>opencode</strong><br><small>接入平台</small></th><td>API <sup><a href="#provider-scope-16" aria-label="查看适用范围 16">16</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>⬜<br><sub>分档验证</sub></td><td>⬜</td><td>🔄<br><sub>独立搜索执行器</sub></td></tr>
+<tr><th scope="rowgroup" rowspan="1"><strong>opencode</strong><br><small>接入平台</small></th><td>API <sup><a href="#provider-scope-16" aria-label="查看适用范围 16">16</a></sup><br><sub>Messages</sub></td><td>⬜</td><td>⬜<br><sub>各档位未分别验证</sub></td><td>⬜</td><td>🔄<br><sub>由独立搜索服务完成</sub></td></tr>
 </tbody>
 </table>
 
@@ -383,113 +440,57 @@ Responses 下分官方账号与第三方接入两条路径；它们属于同一�
 
 **已验证型号与使用条件**
 
-编号与总览标记对应，条件是能力结论的一部分。结果只覆盖所列型号和已测平台，不代表厂商全部型号；“接口通过”不等于完整桌面流程通过，“历史记录”不保证当前服务可用。
+编号与上方表格中的标记对应。测试结果只适用于所列型号和当时的平台，不代表该厂商的其他型号。「仅接口」表示只验证了 API 请求，没有走完整的桌面流程；「历史记录」表示过去曾经通过，不保证现在仍然可用。
 
 <table id="provider-scope-table">
-<thead><tr><th>编号</th><th>厂商 / 接入</th><th>已验证型号</th><th>使用条件</th></tr></thead>
+<thead><tr><th nowrap>编号</th><th>厂商 / 接入</th><th>已验证型号</th><th>使用条件</th></tr></thead>
 <tbody><tr><th colspan="4">中国厂商</th></tr></tbody>
 <tbody>
-<tr id="provider-scope-1"><td>1</td><td><strong>DeepSeek</strong><br>API<br><sub>Chat Completions</sub></td><td><code>deepseek-v4-pro</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：子任务：部分；图片：该已测文本型号。</sub></td></tr>
-<tr id="provider-scope-2"><td>2</td><td><strong>DeepSeek</strong><br>API<br><sub>Responses</sub></td><td><code>deepseek-v4-pro</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：文件：工具桥接；MCP：工具与认证有差异；子任务：部分；图片：该已测文本型号。</sub></td></tr>
-<tr id="provider-scope-3"><td>3</td><td><strong>阿里千问</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>qwen3.8-flash</code></td><td>Token Plan 与第三方 API 分别判断。第三方网关的请求拒绝记录，不适用于 Token Plan。<br><sub>总览说明：文件：工具桥接；图片：桌面读图；续聊：跨模型链。</sub></td></tr>
-<tr id="provider-scope-4"><td>4</td><td><strong>阿里千问</strong><br>第三方 API<br><sub>Responses</sub></td><td><code>qwen3.7-plus</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：文件：上游阻塞；补丁：上游阻塞；图片：历史接口通过；后续阻塞；续聊：上游阻塞。</sub></td></tr>
-<tr id="provider-scope-5"><td>5</td><td><strong>智谱</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>glm-5.3</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：子任务：部分；图片：内容识别未通过。</sub></td></tr>
-<tr id="provider-scope-6"><td>6</td><td><strong>月之暗面</strong><br>API<br><sub>Responses</sub></td><td><code>kimi-k2.7-code-highspeed</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：子任务：部分；图片：接口。</sub></td></tr>
-<tr id="provider-scope-7"><td>7</td><td><strong>小米</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>mimo-v2.5-pro</code></td><td>图片历史恢复只证明对话可以继续，不算图片理解通过。<br><sub>总览说明：补丁：桌面使用未确认；子任务：部分；图片：上游拒绝。</sub></td></tr>
-<tr id="provider-scope-8"><td>8</td><td><strong>MiniMax</strong><br>Token Plan<br><sub>Anthropic Messages</sub></td><td><code>MiniMax-M3</code></td><td>桌面小图用例已通过；大图另有上游限制，不把小图结果扩大到所有图片。<br><sub>总览说明：MCP：限已测工具；子任务：部分；图片：桌面；大图受限。</sub></td></tr>
-<tr id="provider-scope-9"><td>9</td><td><strong>火山引擎</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>ark-code-latest</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：补丁：部分补丁任务已通过；MCP：限已测工具；子任务：部分；图片：该入口未确认。</sub></td></tr>
+<tr id="provider-scope-1"><td>1</td><td><strong>DeepSeek</strong><br>API<br><sub>Chat Completions</sub></td><td><code>deepseek-v4-pro</code></td><td>子任务部分通过。所测型号为纯文本模型，不支持图片。</td></tr>
+<tr id="provider-scope-2"><td>2</td><td><strong>DeepSeek</strong><br>API<br><sub>Responses</sub></td><td><code>deepseek-v4-pro</code></td><td>文件操作经工具转换完成；不同 MCP 的工具和认证方式存在差异；子任务部分通过。所测型号为纯文本模型，不支持图片。</td></tr>
+<tr id="provider-scope-3"><td>3</td><td><strong>阿里千问</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>qwen3.8-flash</code></td><td>Token Plan 与第三方 API 分开判断，第三方网关拒绝请求的记录不适用于 Token Plan。文件操作经工具转换完成；图片在桌面端读取成功；续聊测试的是中途更换模型的情形。</td></tr>
+<tr id="provider-scope-4"><td>4</td><td><strong>阿里千问</strong><br>第三方 API<br><sub>Responses</sub></td><td><code>qwen3.7-plus</code></td><td>文件、补丁和续聊在供应商一侧受阻；图片的接口测试曾经通过，后来也受阻。</td></tr>
+<tr id="provider-scope-5"><td>5</td><td><strong>智谱</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>glm-5.3</code></td><td>子任务部分通过；图片内容未能正确识别。</td></tr>
+<tr id="provider-scope-6"><td>6</td><td><strong>月之暗面</strong><br>API<br><sub>Responses</sub></td><td><code>kimi-k2.7-code-highspeed</code></td><td>子任务部分通过；图片仅验证了接口。</td></tr>
+<tr id="provider-scope-7"><td>7</td><td><strong>小米</strong><br>Token Plan<br><sub>Responses</sub></td><td><code>mimo-v2.5-pro</code></td><td>补丁在桌面端的使用尚未确认；子任务部分通过；图片被供应商拒绝。含图片的对话能够继续，但不代表模型看懂了图片。</td></tr>
+<tr id="provider-scope-8"><td>8</td><td><strong>MiniMax</strong><br>Token Plan<br><sub>Anthropic Messages</sub></td><td><code>MiniMax-M3</code></td><td>MCP 仅限测试过的工具；子任务部分通过。桌面端的小图测试已通过，大图受供应商限制，小图的结果不能推及所有图片。</td></tr>
+<tr id="provider-scope-9"><td>9</td><td><strong>火山引擎</strong><br>Coding Plan<br><sub>Responses</sub></td><td><code>ark-code-latest</code></td><td>部分补丁任务已通过；MCP 仅限测试过的工具；子任务部分通过；该入口的图片能力尚未确认。</td></tr>
 </tbody>
 <tbody><tr><th colspan="4">美国厂商</th></tr></tbody>
 <tbody>
-<tr id="provider-scope-10"><td>10</td><td><strong>OpenAI</strong><br>官方账号<br><sub>Responses</sub></td><td>账号可用型号</td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：MCP：按连接；图片：按模型。</sub></td></tr>
-<tr id="provider-scope-11"><td>11</td><td><strong>OpenAI</strong><br>第三方 API<br><sub>Responses</sub></td><td><code>gpt-5.6-sol</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：补丁：桌面使用未确认；子任务：部分；图片：接口。</sub></td></tr>
-<tr id="provider-scope-12"><td>12</td><td><strong>Anthropic</strong><br>第三方 API<br><sub>Anthropic Messages</sub></td><td><code>claude-sonnet-4-6</code></td><td>这里记录的是第三方网关中的 Claude 接入。不同网关的 MCP 与搜索结果存在差异，不作为 Anthropic 官方 API 的能力结论。<br><sub>总览说明：MCP：网关有差异；子任务：部分；图片：接口。</sub></td></tr>
-<tr id="provider-scope-13"><td>13</td><td><strong>Google</strong><br>第三方 API<br><sub>Anthropic Messages</sub></td><td><code>gemini-3.1-pro</code></td><td>保留已测网关的历史通过项；该网关另有额度 / 限流阻塞，历史结果不保证当前服务始终可用。<br><sub>总览说明：文件：历史记录；补丁：未通过；MCP：未通过；子任务：未通过；图片：接口；网关受限；续聊：历史记录。</sub></td></tr>
-<tr id="provider-scope-14"><td>14</td><td><strong>xAI</strong><br>第三方 API<br><sub>Responses</sub></td><td><code>grok-4.6</code></td><td>按上表各项能力的标注范围使用。<br><sub>总览说明：补丁：桌面未通过；MCP：未通过；子任务：未通过；图片：接口。</sub></td></tr>
+<tr id="provider-scope-10"><td>10</td><td><strong>OpenAI</strong><br>官方账号<br><sub>Responses</sub></td><td>账号可用型号</td><td>MCP 视连接而定；图片视模型而定。</td></tr>
+<tr id="provider-scope-11"><td>11</td><td><strong>OpenAI</strong><br>第三方 API<br><sub>Responses</sub></td><td><code>gpt-5.6-sol</code></td><td>补丁在桌面端的使用尚未确认；子任务部分通过；图片仅验证了接口。</td></tr>
+<tr id="provider-scope-12"><td>12</td><td><strong>Anthropic</strong><br>第三方 API<br><sub>Anthropic Messages</sub></td><td><code>claude-sonnet-4-6</code></td><td>这里测试的是经第三方网关接入的 Claude，不代表 Anthropic 官方 API 的能力。不同网关的 MCP 和搜索结果有差异；子任务部分通过；图片仅验证了接口。</td></tr>
+<tr id="provider-scope-13"><td>13</td><td><strong>Google</strong><br>第三方 API<br><sub>Anthropic Messages</sub></td><td><code>gemini-3.1-pro</code></td><td>文件和续聊为历史记录；补丁、MCP 和子任务未通过；图片仅验证了接口。该网关另有额度和限流限制，过去的结果不保证现在仍然可用。</td></tr>
+<tr id="provider-scope-14"><td>14</td><td><strong>xAI</strong><br>第三方 API<br><sub>Responses</sub></td><td><code>grok-4.6</code></td><td>补丁在桌面端未通过；MCP 和子任务未通过；图片仅验证了接口。</td></tr>
 </tbody>
 <tbody><tr><th colspan="4">接入平台</th></tr></tbody>
 <tbody>
-<tr id="provider-scope-15"><td>15</td><td><strong>CommandCode</strong><br>API<br><sub>Chat Completions</sub></td><td><code>z-ai/glm-5.3-flash</code></td><td>图片续聊成功不代表子任务通过；电脑操作仅覆盖已测的计算器任务。<br><sub>总览说明：图片：桌面读图；续聊：跨模型链。</sub></td></tr>
-<tr id="provider-scope-16"><td>16</td><td><strong>opencode</strong><br>API<br><sub>Anthropic Messages</sub></td><td><code>qwen3.8-flash</code></td><td>已测接入完成了父任务等待与子任务结果汇总，另有停止流式生成后恢复的记录。搜索由独立执行器完成，不据此宣称供应商原生搜索。<br><sub>总览说明：图片：独立读图；续聊：跨模型链。</sub></td></tr>
+<tr id="provider-scope-15"><td>15</td><td><strong>CommandCode</strong><br>API<br><sub>Chat Completions</sub></td><td><code>z-ai/glm-5.3-flash</code></td><td>图片在桌面端读取成功；续聊测试的是中途更换模型的情形。含图片的对话能够继续，不代表子任务已经通过。电脑操作只测试过计算器。</td></tr>
+<tr id="provider-scope-16"><td>16</td><td><strong>opencode</strong><br>API<br><sub>Anthropic Messages</sub></td><td><code>qwen3.8-flash</code></td><td>父任务能够等待并汇总子任务的结果，停止生成后也能恢复。搜索由独立服务完成，不算供应商自带的能力；图片由独立工具读取；续聊测试的是中途更换模型的情形。</td></tr>
 </tbody>
 </table>
 
 <details>
-<summary>如何理解这些能力结果</summary>
+<summary>如何阅读这些结果</summary>
 
-- 结果只对应列出的型号、套餐、网关和已测平台。“历史记录”保留当时的适用范围，不保证当前服务可用。
-- “接口”表示真实上游请求通过，不等于完整桌面流程通过。图片和 PDF 只覆盖已测内容；PDF 直接输入与本地文件工具分别判断。
-- 多轮对话只覆盖已测的轻量上下文或跨模型链，不承诺无限上下文。电脑操作仅指已测的计算器任务，不代表任意桌面软件。
-- 子任务同时考虑创建、执行、回传和目标继承，局部成功保留 ⚠️。独立搜索服务可以把来源交给当前模型，不因此算作供应商原生搜索。
+- 每条结果只对应所列的型号、套餐、网关和测试平台。
+- 图片和 PDF 只测试过部分内容。直接输入 PDF，与用本地工具读取 PDF，是分开判断的。
+- 多轮对话测试的是较短的上下文，或中途更换模型的情形，不代表支持无限长的上下文。电脑操作只测试过计算器，不代表能操作任意桌面软件。
+- 子任务要看创建、执行、结果回传，以及是否沿用原来的模型，只完成其中一部分的仍标为 ⚠️。由独立服务完成的搜索，不算供应商自带的能力。
 
-PTY 终端中断与恢复已有 DeepSeek 两协议、GLM、GPT 第三方网关和火山对应目标的记录；停止流式生成属于另一种取消场景。尚未确认的定时触发、语音委派、持久记忆和完整产物预览不作逐厂商承诺。
+终端（PTY）的中断与恢复，已在 DeepSeek 的两种协议、GLM、第三方网关的 GPT 和火山引擎上测试过；停止正在生成的回复是另一种情形。定时触发、语音委派、持久记忆和完整的文件预览尚未确认，因此没有逐家列出。
 
-严格结构化输出、动态工具发现、托管工具与私有状态依赖具体接入，请结合协议表判断。能力表和鹈鹕测智结果都不用于模型智力排名。
+严格的结构化输出、动态工具发现、托管工具和私有状态取决于具体的接入方式，请结合协议表判断。这些表格和鹈鹕测智的结果，都不用于给模型排名。
 
 </details>
 
-## 常见问题
+</details>
 
-### 没有 ChatGPT 账号也能用吗？
+## 反馈与许可
 
-可以。先在 Aiotto 中添加可用的供应商并完成连接测试，再开启无账号使用模式。
+遇到问题，或者希望增加什么功能，可以提交 [Issue](https://github.com/ShawnZhuge/aiotto/issues)。提交前请检查截图和日志，去掉账号凭据、API Key、令牌和个人信息。使用第三方供应商之前，也请先看清它的计费方式、数据处理政策和服务条款。
 
-### 有账号时还能继续使用官方模型和官方能力吗？
+觉得好用的话，欢迎点一个 Star。
 
-可以。开启智能路由后，官方模型和供应商模型会同时显示；选择官方模型时，相关能力仍按当前账号权益和官方服务状态使用。选中的供应商不可用时，Aiotto 会明确提示，不会悄悄改用官方额度。
-
-### 手机上为什么也能看到供应商模型？
-
-电脑端 Aiotto 负责管理供应商。使用同一 ChatGPT 账号从手机远程操作这台电脑上的 Codex 会话时，模型列表会包含已经接入的供应商模型。
-
-### Aiotto 会要求我提交账号密码吗？
-
-不会。请先通过 ChatGPT 或 Codex 的正常流程完成登录，再由 Aiotto 保存账号快照。不要把密码、验证码或 Cookie 发给任何第三方。
-
-### 为什么关闭窗口后 Aiotto 还在运行？
-
-额度提醒和路由需要在后台保持可用。关闭窗口只会隐藏主界面；需要完全退出时，请使用 macOS 状态栏或 Windows 系统托盘里的“退出 Aiotto”。
-
-<a id="start"></a>
-
-## 从这里开始
-
-1. **安装 Aiotto 和 Codex 桌面端。** 从[最新发布页](https://github.com/ShawnZhuge/aiotto/releases/latest)下载对应系统的安装包，按下方[安装说明](#install)操作。
-2. **添加账号或供应商。** 使用官方账号，或配置自己的供应商地址、Key 与模型；已有数据可先导入预览。
-3. **在 Codex 中开始任务。** 使用第三方模型时启用 Aiotto 智能路由，在模型列表选择目标，从一个熟悉的小任务开始。
-
-<a id="install"></a>
-
-## 下载与安装
-
-Aiotto 支持 macOS 12 Monterey 或更高版本，以及 Windows 10/11 x64。
-
-### macOS
-
-1. 打开 [最新 Release](https://github.com/ShawnZhuge/aiotto/releases/latest)。
-2. 下载文件名以 `_universal.dmg` 结尾的安装包。
-3. 打开 DMG，把 Aiotto 拖入“应用程序”。
-
-首次打开可能出现系统安全提示。请先确认文件来自本项目的 GitHub Release，然后在 Finder 中右键 Aiotto，选择“打开”。如果系统仍然阻止启动，可执行：
-
-```bash
-xattr -cr /Applications/Aiotto.app
-```
-
-### Windows
-
-1. 打开 [最新 Release](https://github.com/ShawnZhuge/aiotto/releases/latest)。
-2. 下载文件名以 `Windows-x64-Setup.exe` 结尾的安装器。
-3. 按安装器提示完成安装。
-
-首次打开可能出现系统安全提示。如果 Windows 阻止启动，请选择“更多信息”，核对应用名称和下载来源后继续运行。
-
-## 安全与反馈
-
-- 不要在 Issue、截图或日志中上传账号凭据、API Key、令牌或个人信息。
-- 使用第三方供应商前，请自行确认其计费方式、数据处理政策和服务条款。
-- 遇到问题可以通过 [GitHub Issues](https://github.com/ShawnZhuge/aiotto/issues) 提交。
-
-项目采用 [Apache License 2.0](LICENSE)。
-
-Aiotto 是独立的 Codex 本地工作流工具，与 OpenAI 无隶属、背书或赞助关系。
+本项目采用 [Apache License 2.0](LICENSE) 许可。Aiotto 是独立项目，与 OpenAI 没有隶属、背书或赞助关系。
